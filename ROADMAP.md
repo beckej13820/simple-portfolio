@@ -65,6 +65,13 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 
 - Primary Secondary Red `#A6192E`, secondary Official Red `#CC0025`, tertiary Oneonta Light Gray `#CBCBC9` (was Official Red, a lighter red and the blue tint). Style 2 is still a light pink tint of the secondary red.
 
+## Release packaging (0.3.0)
+
+- `screenshot.png`, a WordPress `readme.txt` with install steps and changelog, and version 0.3.0.
+- `sh bin/build-zip.sh` builds `simple-portfolio-<version>.zip` from the last commit with `git archive`; `.gitattributes` leaves out development files (`bin/`, `.github/`, README, ROADMAP, AGENTS, CLAUDE).
+- Pushing a version tag (`v0.3.0`) runs `.github/workflows/release.yml`, which attaches the zip to a GitHub release.
+- Still to confirm: licensing for the SUNY Oneonta photos and logo in `assets/images/` before sharing the theme.
+
 ## Open issues
 
 ### 1. Instant Customizer preview for colors
@@ -81,6 +88,3 @@ In some combinations (Playful + Oneonta Red & Gold or Charcoal, Welcoming + Oneo
 
 ### 5. Social icon contrast outside sections
 Social Icons "logos only" use brand colors outside sections. Check them against 3:1 (non-text contrast) on each background, or default them to the text color.
-
-### 6. Release packaging
-Add `screenshot.png`, a `readme.txt`, and a zip/release process (a GitHub Action or `git archive`) for installing on student sites. Students also need Go installed.

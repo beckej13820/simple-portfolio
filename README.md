@@ -103,6 +103,15 @@ studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php ve
 studio wp eval-file wp-content/themes/simple-portfolio/bin/inspection-pages.php
 ```
 
+### Releasing
+
+```bash
+# Build the installable zip from the last commit (dev files are left out; see .gitattributes)
+sh wp-content/themes/simple-portfolio/bin/build-zip.sh
+```
+
+To publish a release on GitHub, bump `Version` in `style.css` and `Stable tag` in `readme.txt`, commit, then push a tag such as `v0.3.0`; the Release workflow attaches the zip. Students install Go first, then upload the zip under **Appearance → Themes → Add New → Upload Theme**.
+
 `bin/contrast-check.js` checks a *rendered* page: paste it into the browser console (front end or editor) to list any text below AA on its real background.
 
 ### Layout
@@ -119,7 +128,7 @@ assets/css/colors.css  maps computed colors onto Go's CSS variables
 assets/css/layout.css  constrained layout, section stacking, editor parity
 assets/css/editor.css  editor block gap, background and links (loads after Go's editor styles)
 patterns/              35 patterns ported from Red Dragon Portfolio
-bin/                   contrast audit, inspection pages
+bin/                   contrast audit, inspection pages, zip build
 ```
 
 ## Credits

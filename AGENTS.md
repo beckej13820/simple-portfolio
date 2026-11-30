@@ -80,6 +80,9 @@ studio wp eval-file wp-content/themes/simple-portfolio/bin/inspection-pages.php
 - `bin/contrast-check.js`: paste into the browser console on any rendered page
   to list text below AA on its real background.
 - Get the site URL from `studio status`; don't hard-code the port.
+- Releases: bump `Version` (style.css) and `Stable tag` (readme.txt) together;
+  `sh bin/build-zip.sh` builds the zip. Pushing a `v*` tag publishes a GitHub
+  release, so only tag when the user asks.
 - If you change a site setting to test something (e.g. a Customizer theme
   mod), put it back afterwards and say so.
 
