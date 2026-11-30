@@ -19,6 +19,7 @@ const ONEONTA = array(
 	'secondary_red' => '#a6192e',
 	'pivot_yellow'  => '#ffc72c',
 	'blue'          => '#287da1',
+	'blue_tint'     => '#eaf2f6', // 10% Oneonta Blue on white: light surfaces, instead of red tints.
 	'green'         => '#7a9a01',
 	'orange'        => '#e37c00',
 	'light_gray'    => '#cbcbc9',
@@ -44,6 +45,10 @@ const ONEONTA = array(
  *   Frolic (blue + yellow) → Oneonta Red & Gold; Coral (coral + green) →
  *   Oneonta Red & Green.
  *
+ * Light surfaces (tertiary) avoid red tints: with red the main brand color,
+ * pale reds read as pink in nearly every scheme. Red schemes use a light
+ * Oneonta Blue tint instead; Gold and Red & Green use a tint of their accent.
+ *
  * Every scheme passes WCAG AA in all of Go's own color roles (see
  * bin/contrast-audit.php).
  *
@@ -59,7 +64,7 @@ function oneonta_schemes() {
 				'label'      => __( 'Oneonta Brick', 'simple-portfolio' ),
 				'primary'    => ONEONTA['secondary_red'],
 				'secondary'  => '#231f20', // Warm black.
-				'tertiary'   => '#faf1f2', // Secondary Red tint.
+				'tertiary'   => ONEONTA['blue_tint'],
 				'background' => ONEONTA['white'],
 			),
 			'oneonta_gold' => array(
@@ -75,7 +80,7 @@ function oneonta_schemes() {
 				'label'      => __( 'Oneonta Red', 'simple-portfolio' ),
 				'primary'    => ONEONTA['official_red'],
 				'secondary'  => '#e8475c', // Lighter Official Red.
-				'tertiary'   => '#fde8eb', // Official Red tint.
+				'tertiary'   => ONEONTA['blue_tint'],
 				'background' => ONEONTA['white'],
 			),
 		),
@@ -84,7 +89,7 @@ function oneonta_schemes() {
 				'label'             => __( 'Oneonta Red', 'simple-portfolio' ),
 				'primary'           => ONEONTA['black'],
 				'secondary'         => ONEONTA['secondary_red'],
-				'tertiary'          => '#e8dfe0', // Muted red-gray.
+				'tertiary'          => ONEONTA['blue_tint'],
 				'background'        => ONEONTA['white'],
 				'footer_background' => ONEONTA['black'],
 			),
@@ -104,7 +109,7 @@ function oneonta_schemes() {
 				'label'             => __( 'Oneonta Red & Gold', 'simple-portfolio' ),
 				'primary'           => ONEONTA['official_red'],
 				'secondary'         => ONEONTA['pivot_yellow'],
-				'tertiary'          => '#fff7f8', // Official Red tint.
+				'tertiary'          => ONEONTA['blue_tint'],
 				'background'        => ONEONTA['white'],
 				'header_background' => ONEONTA['official_red'],
 				'header_text'       => '#fafafa',

@@ -27,7 +27,7 @@ Select any **Group, Columns, Column or Cover** block → **Styles** to choose a 
 |---|---|---|
 | Section: Tertiary | Tertiary color | `is-style-section-1` |
 | Section: Secondary Tint | 10% secondary on the page background | `is-style-section-2` |
-| Section: Primary Tint | 12% primary on the page background | `is-style-section-3` |
+| Section: Light Gray | 6% black on the page background (a neutral gray) | `is-style-section-3` |
 | Section: Primary | Primary color | `is-style-section-4` |
 | Section: Secondary | Secondary color | `is-style-section-5` |
 
@@ -49,13 +49,15 @@ Each Go design style gets one or two Oneonta schemes, listed first. Each one cop
 
 | Design style | Scheme | Modeled on | Primary | Secondary | Tertiary | Background | Header / footer |
 |---|---|---|---|---|---|---|---|
-| Traditional | Oneonta Brick | Brick | Secondary Red `#A6192E` | Warm black `#231F20` | Red tint `#FAF1F2` | White | — |
+| Traditional | Oneonta Brick | Brick | Secondary Red `#A6192E` | Warm black `#231F20` | Blue tint `#EAF2F6` | White | — |
 | Traditional | Oneonta Gold | Bronze | Deep gold `#866300` | Deep red `#5C0F1B` | Gold tint `#FFF7E0` | White | — |
-| Modern | Oneonta Red | Blush | Official Red `#CC0025` | Light red `#E8475C` | Red tint `#FDE8EB` | White | — |
-| Trendy | Oneonta Red | Champagne | Black | Secondary Red `#A6192E` | Red-gray `#E8DFE0` | White | Black footer |
+| Modern | Oneonta Red | Blush | Official Red `#CC0025` | Light red `#E8475C` | Blue tint `#EAF2F6` | White | — |
+| Trendy | Oneonta Red | Champagne | Black | Secondary Red `#A6192E` | Blue tint `#EAF2F6` | White | Black footer |
 | Welcoming | Oneonta Red | Forest | Secondary Red `#A6192E` | Darker red `#6B0F1C` | Light gray `#D6D6D4` | `#EEEEEE` | White header |
-| Playful | Oneonta Red & Gold | Frolic | Official Red `#CC0025` | Pivot Yellow `#FFC72C` | Red tint `#FFF7F8` | White | Official Red |
+| Playful | Oneonta Red & Gold | Frolic | Official Red `#CC0025` | Pivot Yellow `#FFC72C` | Blue tint `#EAF2F6` | White | Official Red |
 | Playful | Oneonta Red & Green | Coral | Official Red `#CC0025` | Tertiary Green `#7A9A01` | Green tint `#F8FBEF` | White | Official Red |
+
+Light surfaces avoid red tints, which read as pink and showed up in nearly every scheme: the red schemes use a light Oneonta Blue tint (`#EAF2F6`, 10% Oneonta Blue) as tertiary, and Section 3 is a neutral gray.
 
 Every Oneonta scheme passes WCAG AA in all of Go's own color roles. Two values are adjusted from the official palette for that reason: gold is deepened to `#866300` when it is used as link text, and Light Gray is lightened to `#D6D6D4` where Welcoming puts red body text on it.
 

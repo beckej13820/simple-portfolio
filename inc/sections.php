@@ -46,9 +46,12 @@ function definitions() {
 			},
 		),
 		3 => array(
-			'label' => __( 'Section: Primary Tint', 'simple-portfolio' ),
+			// A neutral gray, not a primary tint: with a red primary, a tint was
+			// pink, and pink ended up in nearly every Oneonta scheme. Derived from
+			// the page background so it works with any palette a student picks.
+			'label' => __( 'Section: Light Gray', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
-				return mix( $c['primary'], $c['background'], 0.12 );
+				return mix( '#000000', $c['background'], 0.06 );
 			},
 		),
 		4 => array(

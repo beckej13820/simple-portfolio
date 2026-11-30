@@ -48,6 +48,11 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 
 - The theme no longer overrides colors a student picks in the Customizer (page text, headings, links, button text, header, footer, social icons). Overriding them made the Customizer feel broken: a student changed a color and nothing happened. Every built-in scheme passes AA on its own, so students who pick a scheme are unaffected. Section colors are still computed, since sections are the theme's own. The contrast audit now checks the built-in schemes as Go renders them, plus the sections.
 
+## Less pink
+
+- Pale red tints read as pink and appeared in nearly every Oneonta scheme. Section 3 ("Primary Tint", renamed "Light Gray") is now a neutral gray in every scheme, built from the page background so it works with any palette. The red schemes (Brick, Modern, Trendy, Playful Red & Gold) use a light Oneonta Blue tint `#EAF2F6` as tertiary. A per-scheme Section 3 color was considered and rejected: students couldn't see or change it in the Customizer, and it wouldn't follow their own colors.
+- Still light pink: Section 2 ("Secondary Tint") in schemes whose secondary is a red (Oneonta Gold, Modern, Trendy, Welcoming). Changing it means changing those schemes' secondary color.
+
 ## Open issues
 
 ### 1. Instant Customizer preview for colors
