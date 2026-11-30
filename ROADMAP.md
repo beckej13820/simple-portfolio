@@ -53,6 +53,10 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 - Pale red tints read as pink and appeared in nearly every Oneonta scheme. Section 3 ("Primary Tint", renamed "Light Gray") is now a neutral gray in every scheme, built from the page background so it works with any palette. The red schemes (Brick, Modern, Trendy, Playful Red & Gold) use a light Oneonta Blue tint `#EAF2F6` as tertiary. A per-scheme Section 3 color was considered and rejected: students couldn't see or change it in the Customizer, and it wouldn't follow their own colors.
 - Still light pink: Section 2 ("Secondary Tint") in schemes whose secondary is a red (Oneonta Gold, Modern, Trendy, Welcoming). Changing it means changing those schemes' secondary color.
 
+## Edge-to-edge photo banners
+
+- Background Image and textbox and Large Banner Image and text: the photo now reaches the page edges, as in Red Dragon. WordPress only prints the rule that pulls a full-width block out of a padded full-width section for block themes; the theme now adds it (front end and editor). Section-colored banners keep their content at the wide width; the LinkedIn clone stays a card.
+
 ## Open issues
 
 ### 1. Instant Customizer preview for colors

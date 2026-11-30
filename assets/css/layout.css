@@ -136,3 +136,21 @@ html body .is-layout-flow:not(.is-root-container) > :not(.alignleft):not(.alignr
 	top: -75px;
 	margin-bottom: -75px !important; /* close the space it leaves below */
 }
+
+/**
+ * Full-width blocks inside a padded full-width section reach the page edges,
+ * as in a block theme (e.g. the photo in "Large Banner Image and text").
+ * WordPress prints this rule for block themes only. The section's padding is
+ * the root padding, so pulling out by the same amount lines up exactly.
+ * Only full-width sections: a wide group also carries has-global-padding but
+ * has no padding here, so pulling its children out would push text to the
+ * page edges.
+ */
+html body .alignfull.has-global-padding > .wp-block-group__inner-container > .alignfull,
+html body .alignfull.has-global-padding > .alignfull,
+.editor-styles-wrapper .wp-block[data-align="full"] > .wp-block-group > .has-global-padding > .wp-block[data-align="full"] {
+	max-width: none !important; /* Go limits aligned blocks' width. */
+	width: auto;
+	margin-left: calc(var(--wp--style--root--padding-left) * -1) !important;
+	margin-right: calc(var(--wp--style--root--padding-right) * -1) !important;
+}
