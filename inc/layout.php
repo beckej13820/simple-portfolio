@@ -80,13 +80,46 @@ add_action(
 );
 
 /**
- * Editor block gap, added after Go's editor styles (Go adds its own on
- * admin_init at the default priority). See assets/css/editor-gap.css.
+ * Editor block gap, background and links, added after Go's editor styles (Go
+ * adds its own on admin_init at the default priority). See assets/css/editor.css.
  */
 add_action(
 	'admin_init',
 	static function () {
-		add_editor_style( 'assets/css/editor-gap.css' );
+		add_editor_style( 'assets/css/editor.css' );
 	},
 	20
 );
+
+/**
+ * Go's Customizer CSS (colors, fonts, spacing) inside the editor canvas.
+ *
+ * Go adds it to the editor with JavaScript, into the outer admin page. The
+ * editor canvas is an iframe, so it never got Go's color variables: the
+ * background and the palette colors were missing there.
+ */
+function enqueue_go_customizer_css() {
+	if ( ! is_admin() ) {
+		return; // Go prints it on the front end.
+	}
+
+	$file = get_parent_theme_file_path( 'includes/customizer.php' );
+	if ( ! file_exists( $file ) ) {
+		return;
+	}
+	require_once $file;
+	if ( ! function_exists( '\Go\Customizer\inline_css' ) ) {
+		return;
+	}
+
+	ob_start();
+	\Go\Customizer\inline_css();
+	$css = trim( preg_replace( '#</?style[^>]*>#i', '', ob_get_clean() ) );
+
+	if ( $css ) {
+		wp_register_style( 'simple-portfolio-go-customizer', false, array(), SIMPLE_PORTFOLIO_VERSION );
+		wp_enqueue_style( 'simple-portfolio-go-customizer' );
+		wp_add_inline_style( 'simple-portfolio-go-customizer', $css );
+	}
+}
+add_action( 'enqueue_block_assets', __NAMESPACE__ . '\\enqueue_go_customizer_css' );

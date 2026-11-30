@@ -34,7 +34,9 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 - Social icons in sections: circled icons no longer use brand colors (Instagram pink on Oneonta red). Each section gets icon colors from the guard: the button color when it stands out from the section at 3:1 (WCAG non-text contrast), otherwise the section's text color, with a glyph at 4.5:1 against the circle. Colors a student picks for the block are kept. The contrast audit now checks both pairs.
 
-Pattern fixes still to do: editor link color and canvas background.
+- Editor colors: Go adds its Customizer CSS (colors, fonts, spacing) to the outer admin page with JavaScript, so it never reached the editor canvas, which is an iframe. The theme now prints it inside the canvas, and the editor gets the page background and link colors, so post titles and other links match the front end instead of the admin's blue.
+
+All pattern fixes from the inspection are done. Still noticed: Go's heading sizes grow with the viewport, so headings look smaller in the narrower editor canvas than on the front end.
 
 ## Open issues
 
