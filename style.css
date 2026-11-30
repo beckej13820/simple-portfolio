@@ -1,0 +1,17 @@
+/*
+Theme Name: Simple Portfolio
+Theme URI:
+Author: Ed Beck, Jessie Reed, & Ava Lebid
+Description: A child theme of Go for SUNY Oneonta student portfolios. Brings the Red Dragon Portfolio patterns to Go's simple Customizer, adds accessible SUNY Oneonta color schemes, and provides section styles that automatically follow whatever colors are chosen in the Customizer.
+Template: go
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: simple-portfolio
+Tags: portfolio, block-patterns, custom-colors, accessibility-ready
+*/
+
+/* Styles live in assets/css/. This file only carries the theme header. */

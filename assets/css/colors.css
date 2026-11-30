@@ -1,0 +1,146 @@
+/**
+ * Simple Portfolio colors.
+ *
+ * The --sp--* values are computed in PHP (inc/sections.php) from Go's
+ * Customizer colors and printed inline after this file. Everything below
+ * re-points Go's own CSS variables, so Go's styles do the rest.
+ */
+
+/* Contrast guard for Go's page-level colors. */
+body,
+.editor-styles-wrapper {
+	--go--color--text: var(--sp--text);
+	--go-heading--color--text: var(--sp--heading);
+	--go--hyperlink--color--text: var(--sp--link);
+	--go-button--color--background: var(--sp--button-bg);
+	--go-button--color--text: var(--sp--button-text);
+	--go-button-interactive--color--background: var(--sp--button-hover);
+
+	/* Header and footer. */
+	--go-header--color--background: var(--sp--header-bg);
+	--go-site-title--color--text: var(--sp--header-text);
+	--go-site-description--color--text: var(--sp--header-text);
+	--go-navigation--color--text: var(--sp--header-text);
+	--go-search-toggle--color--text: var(--sp--header-text);
+	--go-footer--color--background: var(--sp--footer-bg);
+	--go-footer--color--text: var(--sp--footer-text);
+	--go-footer-navigation--color--text: var(--sp--footer-text);
+	--go-footer-heading--color--text: var(--sp--footer-heading);
+	--go-social--color--text: var(--sp--social);
+}
+
+/* Cover blocks: core picks light or dark text from the overlay; make Go's
+   headings and links follow that instead of the page colors. */
+.wp-block-cover:not(.is-light) .wp-block-cover__inner-container {
+	--go--color--text: #fff;
+	--go-heading--color--text: #fff;
+	--go--hyperlink--color--text: #fff;
+	color: #fff;
+}
+
+.wp-block-cover.is-light .wp-block-cover__inner-container {
+	--go--color--text: #000;
+	--go-heading--color--text: #000;
+	--go--hyperlink--color--text: #000;
+	color: #000;
+}
+
+/* Section styles ------------------------------------------------------- */
+
+.is-style-section-1 {
+	--sp-bg: var(--sp--section-1--bg);
+	--sp-fg: var(--sp--section-1--fg);
+	--sp-button-bg: var(--sp--section-1--button-bg);
+	--sp-button-text: var(--sp--section-1--button-text);
+	--sp-button-hover: var(--sp--section-1--button-hover);
+}
+
+.is-style-section-2 {
+	--sp-bg: var(--sp--section-2--bg);
+	--sp-fg: var(--sp--section-2--fg);
+	--sp-button-bg: var(--sp--section-2--button-bg);
+	--sp-button-text: var(--sp--section-2--button-text);
+	--sp-button-hover: var(--sp--section-2--button-hover);
+}
+
+.is-style-section-3 {
+	--sp-bg: var(--sp--section-3--bg);
+	--sp-fg: var(--sp--section-3--fg);
+	--sp-button-bg: var(--sp--section-3--button-bg);
+	--sp-button-text: var(--sp--section-3--button-text);
+	--sp-button-hover: var(--sp--section-3--button-hover);
+}
+
+.is-style-section-4 {
+	--sp-bg: var(--sp--section-4--bg);
+	--sp-fg: var(--sp--section-4--fg);
+	--sp-button-bg: var(--sp--section-4--button-bg);
+	--sp-button-text: var(--sp--section-4--button-text);
+	--sp-button-hover: var(--sp--section-4--button-hover);
+}
+
+.is-style-section-5 {
+	--sp-bg: var(--sp--section-5--bg);
+	--sp-fg: var(--sp--section-5--fg);
+	--sp-button-bg: var(--sp--section-5--button-bg);
+	--sp-button-text: var(--sp--section-5--button-text);
+	--sp-button-hover: var(--sp--section-5--button-hover);
+}
+
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) {
+	background-color: var(--sp-bg);
+	color: var(--sp-fg);
+
+	/* Re-point Go's variables for everything inside the section. */
+	--go--color--text: var(--sp-fg);
+	--go-heading--color--text: var(--sp-fg);
+	--go--hyperlink--color--text: var(--sp-fg);
+	--go-button--color--background: var(--sp-button-bg);
+	--go-button--color--text: var(--sp-button-text);
+	--go-button-interactive--color--background: var(--sp-button-hover);
+}
+
+/* Cover blocks keep their image; the section only sets text colors on it. */
+.wp-block-cover:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) {
+	background-color: transparent;
+}
+
+/* Links inside sections use the section text color, so keep them underlined. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) a:not(.wp-block-button__link):not(.wp-element-button) {
+	color: currentColor;
+	text-decoration: underline;
+}
+
+/* Hover/focus cue that doesn't rely on color alone. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-button__link:is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Outline buttons follow the section text color. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color) {
+	background-color: transparent;
+	border-color: currentColor;
+	color: var(--sp-fg);
+}
+
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color):is(:hover, :focus) {
+	background-color: var(--sp-fg);
+	color: var(--sp-bg);
+}
+
+/* Separators and other "currentColor" decorations. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-separator:not(.has-background) {
+	color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* Social icons inside a section: use the text color so they stay visible. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-social-links.is-style-logos-only:not(.has-icon-color) .wp-social-link {
+	color: var(--sp-fg);
+}
+
+/* Keyboard focus that is visible on any section background. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) :focus-visible {
+	outline: 2px solid var(--sp-fg);
+	outline-offset: 2px;
+}
