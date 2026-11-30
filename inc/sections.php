@@ -1,6 +1,6 @@
 <?php
 /**
- * Section styles and contrast guard.
+ * Section styles.
  *
  * Section styles are block styles ("is-style-section-1" … "-5") for Group,
  * Columns, Column and Cover blocks. The class names match Twenty Twenty-Five
@@ -8,8 +8,10 @@
  * switch to those themes.
  *
  * Every background is derived from Go's Customizer colors, and the text,
- * link, heading and button colors on it are computed here so they meet
- * WCAG AA (4.5:1) whatever colors a student picks.
+ * link, heading, button and icon colors on it are chosen here so they meet
+ * WCAG AA on that background, whatever colors a student picks. This is the
+ * only place the theme computes colors: page, header and footer colors are
+ * left exactly as the student sets them in the Customizer.
  *
  * @package Simple_Portfolio
  */
@@ -84,44 +86,18 @@ function hover_background( $text, $current_bg, array $candidates ) {
 }
 
 /**
- * Compute every color the theme outputs.
+ * Compute the section colors.
+ *
+ * Page, header and footer colors are left to Go: students get exactly the
+ * colors they pick. Section styles are this theme's own, so their text,
+ * button and icon colors are chosen here to be readable on each section
+ * background, whatever the palette.
  *
  * @param array|null $override Explicit colors (see active_colors()).
- * @return array{global: array, sections: array}
+ * @return array{colors: array, sections: array} The active colors and each section's colors.
  */
 function palette( $override = null ) {
 	$c = active_colors( $override );
-
-	// Global guard: Go's own body text, headings, links and buttons.
-	$text      = readable_text( $c['background'], array( $c['text'], $c['secondary'] ) );
-	$heading   = readable_text( $c['background'], array( $c['heading'], $text ) );
-	$link      = readable_text( $c['background'], array( $c['primary'], $heading ) );
-	$btn_text  = readable_text( $c['primary'], array( '#ffffff', $c['background'] ) );
-	$btn_hover = hover_background( $btn_text, $c['primary'], array( $c['secondary'] ) );
-
-	// Header and footer: Go lets each have its own background and text color.
-	$header_bg   = $c['header_background'] ?: $c['background'];
-	$footer_bg   = $c['footer_background'] ?: $c['background'];
-	$header_text = readable_text( $header_bg, array( $c['header_text'], $heading, $text ) );
-	$footer_text = readable_text( $footer_bg, array( $c['footer_text'], $text, $heading ) );
-	$footer_head = readable_text( $footer_bg, array( $c['footer_heading'], $footer_text ) );
-	$social      = readable_text( $footer_bg, array( $c['social_icon'], $footer_text ) );
-
-	$global = array(
-		'text'           => $text,
-		'heading'        => $heading,
-		'link'           => $link,
-		'button-bg'      => $c['primary'],
-		'button-text'    => $btn_text,
-		'button-hover'   => $btn_hover,
-		'header-bg'      => $header_bg,
-		'header-text'    => $header_text,
-		'footer-bg'      => $footer_bg,
-		'footer-text'    => $footer_text,
-		'footer-heading' => $footer_head,
-		'social'         => $social,
-		'raw'            => $c,
-	);
 
 	$sections = array();
 	foreach ( definitions() as $n => $def ) {
@@ -154,7 +130,7 @@ function palette( $override = null ) {
 	}
 
 	return array(
-		'global'   => $global,
+		'colors'   => $c,
 		'sections' => $sections,
 	);
 }
@@ -165,19 +141,8 @@ function palette( $override = null ) {
  * @return string
  */
 function variables_css() {
-	$p = palette();
-	$g = $p['global'];
-
-	$css  = ':root,.editor-styles-wrapper{';
-	$css .= '--sp--text:' . $g['text'] . ';';
-	$css .= '--sp--heading:' . $g['heading'] . ';';
-	$css .= '--sp--link:' . $g['link'] . ';';
-	$css .= '--sp--button-bg:' . $g['button-bg'] . ';';
-	$css .= '--sp--button-text:' . $g['button-text'] . ';';
-	$css .= '--sp--button-hover:' . $g['button-hover'] . ';';
-	foreach ( array( 'header-bg', 'header-text', 'footer-bg', 'footer-text', 'footer-heading', 'social' ) as $key ) {
-		$css .= "--sp--{$key}:{$g[ $key ]};";
-	}
+	$p   = palette();
+	$css = ':root,.editor-styles-wrapper{';
 	foreach ( $p['sections'] as $n => $s ) {
 		foreach ( $s as $key => $value ) {
 			$css .= "--sp--section-{$n}--{$key}:{$value};";

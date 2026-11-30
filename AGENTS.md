@@ -7,7 +7,7 @@ theme ports Red Dragon's patterns and keeps every color combination accessible.
 
 Read these before starting work:
 
-- `README.md`: how colors, the contrast guard, section styles and layout work.
+- `README.md`: how colors, section styles and layout work, and what is contrast-checked.
 - `ROADMAP.md`: what is done, open issues, and decisions already made.
 
 The site runs in WordPress Studio. Run every WP-CLI command as `studio wp …`,
@@ -23,9 +23,13 @@ git repository: https://github.com/beckej13820/simple-portfolio
    (`is-style-section-1` … `-5`) and Go's palette slugs (primary, secondary,
    tertiary), so they follow the Customizer and survive a switch to another
    theme.
-3. **WCAG AA in every design style and color scheme, verified by measuring.**
-   Text needs 4.5:1; non-text graphics such as icon circles need 3:1. Never
-   assume a color works: run the audit (below) and measure rendered pages.
+3. **WCAG AA in every design style and built-in color scheme, verified by
+   measuring.** Text needs 4.5:1; non-text graphics such as icon circles need
+   3:1. Never assume a color works: run the audit (below) and measure rendered
+   pages. Colors a student picks in the Customizer are shown exactly as picked;
+   never override them (a contrast "guard" that did was removed because it
+   made the Customizer feel broken). Only colors the theme itself invents,
+   such as section text, are computed for contrast.
 4. **Don't change WordPress's default behavior.** No editor notices,
    pre-publish checks or changed core workflows. Styling and patterns only;
    cover gaps with student guidance instead. (An alt text reminder was declined
@@ -94,10 +98,10 @@ studio wp eval-file wp-content/themes/simple-portfolio/bin/inspection-pages.php
 - **Classic-theme layout:** WordPress doesn't print constrained-layout width
   rules for classic themes; `assets/css/layout.css` supplies them. In the
   editor, aligned blocks are wrapped in `.wp-block[data-align]`.
-- **Colors are computed in PHP** (`inc/sections.php`, helpers in
-  `inc/contrast.php`) and printed as `--sp--*` variables; `assets/css/colors.css`
-  maps them onto Go's variables. The Customizer preview reloads for color
-  changes.
+- **Section colors are computed in PHP** (`inc/sections.php`, helpers in
+  `inc/contrast.php`) and printed as `--sp--section-*` variables;
+  `assets/css/colors.css` maps them onto Go's variables inside each section.
+  The Customizer preview reloads for palette changes because of this.
 - **Pattern image URLs contain PHP** (`<?php echo esc_url( … ); ?>`), so naive
   regexes that stop at `>` cut `<img>` tags short. Alt text in patterns is
   translatable: `alt="<?php esc_attr_e( '…', 'simple-portfolio' ); ?>"`.

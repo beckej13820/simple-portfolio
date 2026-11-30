@@ -33,11 +33,13 @@ Select any **Group, Columns, Column or Cover** block → **Styles** to choose a 
 
 Text, headings, links and buttons inside a section get colors computed for *that* background. Patterns contain no color values; they only use these section classes and Go palette names (`primary`, `secondary`, `tertiary`).
 
-### Contrast guard
+### What is checked, and what isn't
 
-Go's palette roles differ by design style (in Playful, "secondary" is a light yellow; Welcoming uses the primary color for body text), and students can choose any custom color. So the theme never assumes a color is light or dark. For each background it keeps the intended color when it reaches 4.5:1, and otherwise picks the closest readable alternative.
+**Built-in schemes are checked.** Every Oneonta scheme and every one of Go's schemes passes WCAG AA as Go renders it: body text, headings, links, button text, text on the tertiary color and header text (`bin/contrast-audit.php`).
 
-The guard covers body text, headings, links, buttons (and their hover state), the header, the footer, social icons, and all five sections.
+**Section colors are chosen for each background.** Go's palette roles differ by design style (in Playful, "secondary" is a light yellow; Welcoming uses the primary color for body text), so the theme never assumes a section color is light or dark. For each section it keeps the intended text color when it reaches 4.5:1 and otherwise picks the closest readable alternative. The same goes for section buttons, their hover state and social icons (3:1 for the icon circle).
+
+**Colors a student picks are shown as picked.** Page, header and footer colors set in the Customizer are never changed, so the Customizer and its preview do exactly what they say. A student who picks their own colors is responsible for their contrast. (An earlier version silently replaced failing picks with readable colors, which made the Customizer feel broken.)
 
 **Photos:** text on image covers uses a black scrim of at least 60%, which keeps white text above 5.7:1 even on a pure-white photo.
 
@@ -55,11 +57,11 @@ Each Go design style gets one or two Oneonta schemes, listed first. Each one cop
 | Playful | Oneonta Red & Gold | Frolic | Official Red `#CC0025` | Pivot Yellow `#FFC72C` | Red tint `#FFF7F8` | White | Official Red |
 | Playful | Oneonta Red & Green | Coral | Official Red `#CC0025` | Tertiary Green `#7A9A01` | Green tint `#F8FBEF` | White | Official Red |
 
-Every Oneonta scheme passes WCAG AA in all of Go's own color roles before the contrast guard runs: the guard never has to change them. Two values are adjusted from the official palette for that reason: gold is deepened to `#866300` when it is used as link text, and Light Gray is lightened to `#D6D6D4` where Welcoming puts red body text on it.
+Every Oneonta scheme passes WCAG AA in all of Go's own color roles. Two values are adjusted from the official palette for that reason: gold is deepened to `#866300` when it is used as link text, and Light Gray is lightened to `#D6D6D4` where Welcoming puts red body text on it.
 
 ### Go's own schemes
 
-Four of Go's built-in schemes fail AA in plain Go: their main color is too light for links on white and for white button text. The theme replaces that color with a deeper version of the same hue (`adjusted_go_colors()` in `inc/color-schemes.php`), so every scheme a student can pick passes before the guard runs. Sites that had saved one of the original colors in the Customizer get the adjusted one too.
+Four of Go's built-in schemes fail AA in plain Go: their main color is too light for links on white and for white button text. The theme replaces that color with a deeper version of the same hue (`adjusted_go_colors()` in `inc/color-schemes.php`), so every scheme a student can pick passes. Sites that had saved one of the original colors in the Customizer get the adjusted one too.
 
 | Design style | Scheme | Original | Adjusted | Also used for |
 |---|---|---|---|---|
@@ -105,7 +107,7 @@ studio wp eval-file wp-content/themes/simple-portfolio/bin/inspection-pages.php
 functions.php          loads inc/*
 inc/contrast.php       WCAG luminance, ratio, readable_text(), mix()
 inc/color-schemes.php  Oneonta schemes, palette lock, active color resolution
-inc/sections.php       section styles, contrast guard, CSS variable output
+inc/sections.php       section styles and their computed colors
 inc/block-styles.php   Display, Subtitle, Annotation, Checkmark list, Pill terms
 inc/patterns.php       pattern categories; hides core patterns
 inc/layout.php         block layout settings; Go's Customizer CSS in the editor

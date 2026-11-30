@@ -44,8 +44,8 @@ const ONEONTA = array(
  *   Frolic (blue + yellow) → Oneonta Red & Gold; Coral (coral + green) →
  *   Oneonta Red & Green.
  *
- * Every scheme passes WCAG AA in all of Go's own color roles before the
- * contrast guard is applied (see bin/contrast-audit.php).
+ * Every scheme passes WCAG AA in all of Go's own color roles (see
+ * bin/contrast-audit.php).
  *
  * Keys must not contain hyphens: Go's Customizer splits "style-scheme" on "-".
  * Every style's first scheme is "oneonta_red" so it can be the default.

@@ -1,33 +1,12 @@
 /**
  * Simple Portfolio colors.
  *
- * The --sp--* values are computed in PHP (inc/sections.php) from Go's
- * Customizer colors and printed inline after this file. Everything below
- * re-points Go's own CSS variables, so Go's styles do the rest.
+ * Page, header and footer colors are Go's own: whatever the student picks in
+ * the Customizer is what they get. This file only colors the theme's own
+ * additions (section styles, cover text). The --sp--* section values are
+ * computed in PHP (inc/sections.php) and printed inline after this file; the
+ * rules below re-point Go's CSS variables inside each section.
  */
-
-/* Contrast guard for Go's page-level colors. */
-body,
-.editor-styles-wrapper {
-	--go--color--text: var(--sp--text);
-	--go-heading--color--text: var(--sp--heading);
-	--go--hyperlink--color--text: var(--sp--link);
-	--go-button--color--background: var(--sp--button-bg);
-	--go-button--color--text: var(--sp--button-text);
-	--go-button-interactive--color--background: var(--sp--button-hover);
-
-	/* Header and footer. */
-	--go-header--color--background: var(--sp--header-bg);
-	--go-site-title--color--text: var(--sp--header-text);
-	--go-site-description--color--text: var(--sp--header-text);
-	--go-navigation--color--text: var(--sp--header-text);
-	--go-search-toggle--color--text: var(--sp--header-text);
-	--go-footer--color--background: var(--sp--footer-bg);
-	--go-footer--color--text: var(--sp--footer-text);
-	--go-footer-navigation--color--text: var(--sp--footer-text);
-	--go-footer-heading--color--text: var(--sp--footer-heading);
-	--go-social--color--text: var(--sp--social);
-}
 
 /* Cover blocks: core picks light or dark text from the overlay; make Go's
    headings and links follow that instead of the page colors. */
@@ -161,8 +140,8 @@ body,
 }
 
 /* Icons in circles or pills: brand colors (Instagram pink, LinkedIn blue)
-   clash with the section and can't be contrast-checked, so use icon colors the
-   guard computes per section (circle 3:1 against the section, glyph 4.5:1
+   clash with the section and can't be contrast-checked, so use icon colors
+   computed per section (circle 3:1 against the section, glyph 4.5:1
    against the circle). Colors a student picks for the block
    (has-icon-*-color) are left alone. */
 :is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-social-links:not(.is-style-logos-only):not(.has-icon-background-color) .wp-social-link {

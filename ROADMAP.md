@@ -44,35 +44,36 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 
 - Apricot, Bronze, Coral and Organic failed AA in plain Go. Their main color (and Coral's and Organic's header and footer) is now a deeper version of the same hue that passes, so the guard no longer turns their links near-black. Saved Customizer colors from the old values are updated too. The contrast audit now also checks Go's own header text.
 
+## Contrast guard removed
+
+- The theme no longer overrides colors a student picks in the Customizer (page text, headings, links, button text, header, footer, social icons). Overriding them made the Customizer feel broken: a student changed a color and nothing happened. Every built-in scheme passes AA on its own, so students who pick a scheme are unaffected. Section colors are still computed, since sections are the theme's own. The contrast audit now checks the built-in schemes as Go renders them, plus the sections.
+
 ## Open issues
 
-### 1. Tell students when the guard overrides their color
-If a student picks a header text color, footer color or custom primary that fails contrast, the guard quietly uses a readable color instead. Consider a Customizer notice explaining what changed.
-
-### 2. Instant Customizer preview for colors
+### 1. Instant Customizer preview for colors
 Section colors are computed in PHP, so color changes in the Customizer reload the preview instead of updating live. Port the contrast logic to JS for instant preview.
 
-### 3. Pattern images live in the theme folder
+### 2. Pattern images live in the theme folder
 Patterns load images from `simple-portfolio/assets/images/`. If a student switches themes or deletes this one, any image they never replaced breaks. Options: import the images into the Media Library on activation, or use clearly temporary placeholder images.
 
-### 4. Keep text on photos readable after students edit covers
+### 3. Keep text on photos readable after students edit covers
 Pattern covers use a 60% black scrim, which guarantees AA for white text. A student can lower the overlay in the editor. Consider enforcing a minimum when a cover contains text, or adding a block notice.
 
-### 5. Go surfaces that use the tertiary color
-In some combinations (Playful + Oneonta Red & Gold or Charcoal, Welcoming + Oneonta Blue & Gold), Go's own text on a tertiary background is below 4.5:1. Find where Go uses tertiary as a background (outside our sections) and add it to the guard.
+### 4. Go surfaces that use the tertiary color
+In some combinations (Playful + Oneonta Red & Gold or Charcoal, Welcoming + Oneonta Blue & Gold), Go's own text on a tertiary background is below 4.5:1. The audit now checks body text on tertiary for every built-in scheme and passes; find where else Go uses tertiary as a background (outside our sections) and add those pairs to the audit.
 
-### 6. Social icon contrast outside sections
+### 5. Social icon contrast outside sections
 Social Icons "logos only" use brand colors outside sections. Check them against 3:1 (non-text contrast) on each background, or default them to the text color.
 
-### 7. Red Dragon pieces not ported
+### 6. Red Dragon pieces not ported
 - Header and footer patterns (19): Go handles these with Customizer header/footer variations.
 - Template patterns (archive/home/single/search): Full Site Editing only.
 - Post-format block binding, "Cursive" text style and bundled fonts: Go has its own font controls.
 
 Review whether any of these are still needed.
 
-### 8. Dark color scheme
-Add an Oneonta dark scheme (black background). The guard already handles text, but test Go's header, menus, forms and comments on a dark background.
+### 7. Dark color scheme
+Add an Oneonta dark scheme (black background). Its own colors must pass the audit; also test Go's header, menus, forms and comments on a dark background.
 
-### 9. Release packaging
+### 8. Release packaging
 Add `screenshot.png`, a `readme.txt`, and a zip/release process (a GitHub Action or `git archive`) for installing on student sites. Students also need Go installed.
