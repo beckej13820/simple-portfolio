@@ -79,6 +79,11 @@ studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php
 studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php verbose
 ```
 
+```bash
+# Inspection pages: one "Inspect: …" page per pattern category, every pattern inserted
+studio wp eval-file wp-content/themes/simple-portfolio/bin/inspection-pages.php
+```
+
 `bin/contrast-check.js` checks a *rendered* page: paste it into the browser console (front end or editor) to list any text below AA on its real background.
 
 ### Layout
@@ -95,7 +100,7 @@ assets/css/colors.css  maps computed colors onto Go's CSS variables
 assets/css/layout.css  constrained layout, section stacking, editor parity
 assets/css/editor.css  editor block gap, background and links (loads after Go's editor styles)
 patterns/              35 patterns ported from Red Dragon Portfolio
-bin/                   contrast audit tools
+bin/                   contrast audit, inspection pages
 ```
 
 ## Credits
