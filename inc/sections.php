@@ -32,15 +32,17 @@ defined( 'ABSPATH' ) || exit;
  * @return array
  */
 function definitions() {
+	// Labels match Twenty Twenty-Five's section styles ("Style 1" … "Style 5"),
+	// which use the same class names.
 	return array(
 		1 => array(
-			'label' => __( 'Section: Tertiary', 'simple-portfolio' ),
+			'label' => __( 'Style 1', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
 				return $c['tertiary'];
 			},
 		),
 		2 => array(
-			'label' => __( 'Section: Secondary Tint', 'simple-portfolio' ),
+			'label' => __( 'Style 2', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
 				return mix( $c['secondary'], $c['background'], 0.1 );
 			},
@@ -49,19 +51,19 @@ function definitions() {
 			// A neutral gray, not a primary tint: with a red primary, a tint was
 			// pink, and pink ended up in nearly every Oneonta scheme. Derived from
 			// the page background so it works with any palette a student picks.
-			'label' => __( 'Section: Light Gray', 'simple-portfolio' ),
+			'label' => __( 'Style 3', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
 				return mix( '#000000', $c['background'], 0.06 );
 			},
 		),
 		4 => array(
-			'label' => __( 'Section: Primary', 'simple-portfolio' ),
+			'label' => __( 'Style 4', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
 				return $c['primary'];
 			},
 		),
 		5 => array(
-			'label' => __( 'Section: Secondary', 'simple-portfolio' ),
+			'label' => __( 'Style 5', 'simple-portfolio' ),
 			'bg'    => static function ( $c ) {
 				return $c['secondary'];
 			},

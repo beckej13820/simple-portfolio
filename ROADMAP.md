@@ -57,6 +57,10 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 
 - Background Image and textbox and Large Banner Image and text: the photo now reaches the page edges, as in Red Dragon. WordPress only prints the rule that pulls a full-width block out of a padded full-width section for block themes; the theme now adds it (front end and editor). Section-colored banners keep their content at the wide width; the LinkedIn clone stays a card.
 
+## Section style names
+
+- Section styles are labeled "Style 1" … "Style 5" in the editor, matching Twenty Twenty-Five (same classes, `is-style-section-1` … `-5`).
+
 ## Open issues
 
 ### 1. Instant Customizer preview for colors

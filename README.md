@@ -25,11 +25,13 @@ Select any **Group, Columns, Column or Cover** block → **Styles** to choose a 
 
 | Style | Background | Class |
 |---|---|---|
-| Section: Tertiary | Tertiary color | `is-style-section-1` |
-| Section: Secondary Tint | 10% secondary on the page background | `is-style-section-2` |
-| Section: Light Gray | 6% black on the page background (a neutral gray) | `is-style-section-3` |
-| Section: Primary | Primary color | `is-style-section-4` |
-| Section: Secondary | Secondary color | `is-style-section-5` |
+| Style 1 | Tertiary color | `is-style-section-1` |
+| Style 2 | 10% secondary on the page background | `is-style-section-2` |
+| Style 3 | 6% black on the page background (a neutral gray) | `is-style-section-3` |
+| Style 4 | Primary color | `is-style-section-4` |
+| Style 5 | Secondary color | `is-style-section-5` |
+
+The names match Twenty Twenty-Five's section styles, which use the same classes.
 
 Text, headings, links and buttons inside a section get colors computed for *that* background. Patterns contain no color values; they only use these section classes and Go palette names (`primary`, `secondary`, `tertiary`).
 
