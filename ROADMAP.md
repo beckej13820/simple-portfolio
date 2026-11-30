@@ -32,7 +32,9 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 - Editor spacing: blocks inside groups and columns are spaced by the 1.2rem block gap in the editor, as on the front end (Go's editor styles had removed it, so paragraphs touched). Portrait with intro paragraph keeps Red Dragon's design: the intro text is bottom-aligned with the name under the portrait.
 
-Pattern fixes still to do, one at a time: brand-colored social icons on red, editor link color and canvas background.
+- Social icons in sections: circled icons no longer use brand colors (Instagram pink on Oneonta red). Each section gets icon colors from the guard: the button color when it stands out from the section at 3:1 (WCAG non-text contrast), otherwise the section's text color, with a glyph at 4.5:1 against the circle. Colors a student picks for the block are kept. The contrast audit now checks both pairs.
+
+Pattern fixes still to do: editor link color and canvas background.
 
 ## Open issues
 

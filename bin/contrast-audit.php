@@ -79,10 +79,14 @@ foreach ( $styles as $style_slug => $style ) {
 			$theme_pairs[ "section-$n text" ]         = array( $s['fg'], $s['bg'] );
 			$theme_pairs[ "section-$n button" ]       = array( $s['button-text'], $s['button-bg'] );
 			$theme_pairs[ "section-$n button hover" ] = array( $s['button-text'], $s['button-hover'] );
+			// Social icons: the circle needs 3:1 against the section (non-text), the glyph 4.5:1 against the circle.
+			$theme_pairs[ "section-$n icon circle (3:1)" ] = array( $s['icon-bg'], $s['bg'] );
+			$theme_pairs[ "section-$n icon glyph" ]        = array( $s['icon-fg'], $s['icon-bg'] );
 		}
 
 		foreach ( $theme_pairs as $label => $pair ) {
-			$ok = ratio( $pair[0], $pair[1] ) >= AA_TEXT;
+			$min = str_ends_with( $label, '(3:1)' ) ? 3.0 : AA_TEXT;
+			$ok  = ratio( $pair[0], $pair[1] ) >= $min;
 			if ( ! $ok ) {
 				++$theme_fails;
 				WP_CLI::warning( "$id — $label: {$pair[0]} on {$pair[1]} = " . $fmt( $pair[0], $pair[1] ) );

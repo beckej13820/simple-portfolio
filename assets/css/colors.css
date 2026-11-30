@@ -64,6 +64,8 @@ body,
 	--sp-button-bg: var(--sp--section-1--button-bg);
 	--sp-button-text: var(--sp--section-1--button-text);
 	--sp-button-hover: var(--sp--section-1--button-hover);
+	--sp-icon-bg: var(--sp--section-1--icon-bg);
+	--sp-icon-fg: var(--sp--section-1--icon-fg);
 }
 
 .is-style-section-2 {
@@ -72,6 +74,8 @@ body,
 	--sp-button-bg: var(--sp--section-2--button-bg);
 	--sp-button-text: var(--sp--section-2--button-text);
 	--sp-button-hover: var(--sp--section-2--button-hover);
+	--sp-icon-bg: var(--sp--section-2--icon-bg);
+	--sp-icon-fg: var(--sp--section-2--icon-fg);
 }
 
 .is-style-section-3 {
@@ -80,6 +84,8 @@ body,
 	--sp-button-bg: var(--sp--section-3--button-bg);
 	--sp-button-text: var(--sp--section-3--button-text);
 	--sp-button-hover: var(--sp--section-3--button-hover);
+	--sp-icon-bg: var(--sp--section-3--icon-bg);
+	--sp-icon-fg: var(--sp--section-3--icon-fg);
 }
 
 .is-style-section-4 {
@@ -88,6 +94,8 @@ body,
 	--sp-button-bg: var(--sp--section-4--button-bg);
 	--sp-button-text: var(--sp--section-4--button-text);
 	--sp-button-hover: var(--sp--section-4--button-hover);
+	--sp-icon-bg: var(--sp--section-4--icon-bg);
+	--sp-icon-fg: var(--sp--section-4--icon-fg);
 }
 
 .is-style-section-5 {
@@ -96,6 +104,8 @@ body,
 	--sp-button-bg: var(--sp--section-5--button-bg);
 	--sp-button-text: var(--sp--section-5--button-text);
 	--sp-button-hover: var(--sp--section-5--button-hover);
+	--sp-icon-bg: var(--sp--section-5--icon-bg);
+	--sp-icon-fg: var(--sp--section-5--icon-fg);
 }
 
 :is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) {
@@ -148,6 +158,19 @@ body,
 /* Social icons inside a section: use the text color so they stay visible. */
 :is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-social-links.is-style-logos-only:not(.has-icon-color) .wp-social-link {
 	color: var(--sp-fg);
+}
+
+/* Icons in circles or pills: brand colors (Instagram pink, LinkedIn blue)
+   clash with the section and can't be contrast-checked, so use icon colors the
+   guard computes per section (circle 3:1 against the section, glyph 4.5:1
+   against the circle). Colors a student picks for the block
+   (has-icon-*-color) are left alone. */
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-social-links:not(.is-style-logos-only):not(.has-icon-background-color) .wp-social-link {
+	background-color: var(--sp-icon-bg);
+}
+
+:is(.is-style-section-1, .is-style-section-2, .is-style-section-3, .is-style-section-4, .is-style-section-5) .wp-block-social-links:not(.is-style-logos-only):not(.has-icon-color) .wp-social-link {
+	color: var(--sp-icon-fg);
 }
 
 /* Keyboard focus that is visible on any section background. */

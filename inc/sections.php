@@ -136,12 +136,20 @@ function palette( $override = null ) {
 		$button_bg   = ( strtolower( $bg ) === strtolower( $c['primary'] ) ) ? $fg : $c['primary'];
 		$button_text = readable_text( $button_bg, array( '#ffffff', $c['background'], $bg ) );
 
+		// Social icon circles: the button color if it stands out from the section
+		// (3:1, WCAG non-text contrast), otherwise the section's text color with the
+		// section color as the glyph (already 4.5:1 apart).
+		$icon_bg = ratio( $button_bg, $bg ) >= 3 ? $button_bg : $fg;
+		$icon_fg = $icon_bg === $button_bg ? $button_text : readable_text( $fg, array( $bg, '#ffffff', '#111111' ) );
+
 		$sections[ $n ] = array(
 			'bg'           => $bg,
 			'fg'           => $fg,
 			'button-bg'    => $button_bg,
 			'button-text'  => $button_text,
 			'button-hover' => hover_background( $button_text, $button_bg, array( $fg ) ),
+			'icon-bg'      => $icon_bg,
+			'icon-fg'      => $icon_fg,
 		);
 	}
 
