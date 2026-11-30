@@ -78,15 +78,5 @@ In some combinations (Playful + Oneonta Red & Gold or Charcoal, Welcoming + Oneo
 ### 5. Social icon contrast outside sections
 Social Icons "logos only" use brand colors outside sections. Check them against 3:1 (non-text contrast) on each background, or default them to the text color.
 
-### 6. Red Dragon pieces not ported
-- Header and footer patterns (19): Go handles these with Customizer header/footer variations.
-- Template patterns (archive/home/single/search): Full Site Editing only.
-- Post-format block binding, "Cursive" text style and bundled fonts: Go has its own font controls.
-
-Review whether any of these are still needed.
-
-### 7. Dark color scheme
-Add an Oneonta dark scheme (black background). Its own colors must pass the audit; also test Go's header, menus, forms and comments on a dark background.
-
-### 8. Release packaging
+### 6. Release packaging
 Add `screenshot.png`, a `readme.txt`, and a zip/release process (a GitHub Action or `git archive`) for installing on student sites. Students also need Go installed.
