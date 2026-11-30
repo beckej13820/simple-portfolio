@@ -15,7 +15,7 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"right":"var:preset|spacing|40","left":"var:preset|spacing|40","bottom":"var:preset|spacing|30"}},"border":{"radius":{"bottomLeft":"10px","bottomRight":"10px"}}},"layout":{"type":"default"},"className":"is-style-section-1"} -->
 <div class="wp-block-group is-style-section-1" style="border-bottom-left-radius:10px;border-bottom-right-radius:10px;padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--40)"><!-- wp:image {"width":"150px","height":"150px","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"overlap-image is-style-rounded","style":{"border":{"width":"5px"}},"borderColor":"tertiary"} -->
-<figure class="wp-block-image size-full is-resized has-custom-border overlap-image is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="" class="has-border-color has-tertiary-border-color" style="border-width:5px;object-fit:cover;width:150px;height:150px"/></figure>
+<figure class="wp-block-image size-full is-resized has-custom-border overlap-image is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="<?php esc_attr_e( 'Red Dragon mascot pointing at the camera', 'simple-portfolio' ); ?>" class="has-border-color has-tertiary-border-color" style="border-width:5px;object-fit:cover;width:150px;height:150px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:columns -->
@@ -35,7 +35,7 @@
 
 <!-- wp:column {"width":"33.33%","style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/SUNY-Oneonta-Logo-Primary-Black-and-Red.png" alt="" class=""/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/SUNY-Oneonta-Logo-Primary-Black-and-Red.png" alt="<?php esc_attr_e( 'SUNY Oneonta logo', 'simple-portfolio' ); ?>" class=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->

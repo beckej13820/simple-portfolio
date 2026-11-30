@@ -36,6 +36,8 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 - Editor colors: Go adds its Customizer CSS (colors, fonts, spacing) to the outer admin page with JavaScript, so it never reached the editor canvas, which is an iframe. The theme now prints it inside the canvas, and the editor gets the page background and link colors, so post titles and other links match the front end instead of the admin's blue.
 
+- Alt text: 22 pattern images had empty alt text. Each now describes its sample photo (translatable), so it stays accurate if a student keeps the photo. Placeholders like "Describe your photo" were rejected: they would be read aloud if left in, and WordPress replaces the alt text anyway when a student swaps the photo. Cover background photos stay decorative (`alt=""`).
+
 All pattern fixes from the inspection are done. Still noticed: Go's heading sizes grow with the viewport, so headings look smaller in the narrower editor canvas than on the front end.
 
 ## Open issues
@@ -43,8 +45,8 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 ### 1. Confirm Oneonta color values with Marketing & Communications
 The style guide's RGB values don't match its hex values for most colors. Tertiary Dark Gray is the biggest gap: hex `#515151` vs RGB 128, 130, 133 (≈ `#808285`). We use the hex values. Also confirm the two accessibility adjustments: gold deepened to `#866300` for link text (Traditional / Oneonta Gold) and Light Gray lightened to `#D6D6D4` (Welcoming).
 
-### 2. Images in patterns need alt text
-25 images across 11 patterns have `alt=""`. Decide per image: decorative (keep empty) or meaningful (add a placeholder like "Photo of …" that prompts students to edit it).
+### 2. Remind students to write alt text
+Pattern images now describe their sample photos (see "Alt text" above). When a student replaces a photo, WordPress takes the alt text from that image's Media Library entry, which is empty unless they wrote one, and it never warns about missing alt text. Consider an editor notice, or a pre-publish check, that lists images without alt text.
 
 ### 3. Decide what to do with Go's schemes that fail on their own
 Apricot, Bronze, Coral and Organic fail AA for links and button text in plain Go. The guard fixes them now, so links become darker than the swatch suggests. Options: keep as-is, hide those schemes, or replace them with adjusted versions.

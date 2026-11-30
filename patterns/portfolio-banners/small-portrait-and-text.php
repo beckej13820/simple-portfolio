@@ -9,7 +9,7 @@
 <div class="wp-block-group alignfull is-style-section-3" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"align":"wide","style":{"spacing":{"padding":{"right":"0","left":"0"},"blockGap":{"left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns alignwide" style="padding-right:0;padding-left:0"><!-- wp:column {"width":"150px"} -->
 <div class="wp-block-column" style="flex-basis:150px"><!-- wp:image {"width":"150px","aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"center","className":"is-style-rounded"} -->
-<figure class="wp-block-image aligncenter size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="" class="" style="aspect-ratio:1;object-fit:cover;width:150px"/></figure>
+<figure class="wp-block-image aligncenter size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="<?php esc_attr_e( 'Red Dragon mascot pointing at the camera', 'simple-portfolio' ); ?>" class="" style="aspect-ratio:1;object-fit:cover;width:150px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:social-links {"align":"center","className":"is-style-logos-only"} -->

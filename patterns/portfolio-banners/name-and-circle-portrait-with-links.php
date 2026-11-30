@@ -30,7 +30,7 @@ echo sprintf( esc_html__( 'Class of 2029%1$sFuture Educator', 'simple-portfolio'
 
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"width":"320px","height":"auto","aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"center","className":"is-style-rounded"} -->
-<figure class="wp-block-image aligncenter size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="" class="" style="aspect-ratio:1;object-fit:cover;width:320px;height:auto"/></figure>
+<figure class="wp-block-image aligncenter size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2.jpg" alt="<?php esc_attr_e( 'Red Dragon mascot pointing at the camera', 'simple-portfolio' ); ?>" class="" style="aspect-ratio:1;object-fit:cover;width:320px;height:auto"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:social-links {"align":"center"} -->

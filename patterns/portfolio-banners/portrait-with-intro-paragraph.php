@@ -19,7 +19,7 @@
 
 <!-- wp:column {"verticalAlignment":"bottom","style":{"spacing":{"blockGap":"0"}}} -->
 <div class="wp-block-column is-vertically-aligned-bottom"><!-- wp:image {"width":"auto","height":"500px","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full is-resized"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2-edited-1.jpg" alt="" class="" style="width:auto;height:500px"/></figure>
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/NY-SUNYO-Red-dragon-portrait15-A29157-X2-edited-1.jpg" alt="<?php esc_attr_e( 'Red Dragon mascot pointing at the camera', 'simple-portfolio' ); ?>" class="" style="width:auto;height:500px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->

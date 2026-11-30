@@ -19,7 +19,7 @@
 
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:image {"aspectRatio":"9/16","scale":"cover"} -->
-<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/oneontaimg-1024x683.jpg" alt="" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/oneontaimg-1024x683.jpg" alt="<?php esc_attr_e( 'Campus buildings and a walkway on a grassy hillside', 'simple-portfolio' ); ?>" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"align":"center"} -->
@@ -29,7 +29,7 @@
 
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:image {"aspectRatio":"9/16","scale":"cover"} -->
-<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/SUNY_Oneonta_Hunt_Union-56a187403df78cf7726bc2ce-1.jpg" alt="" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/SUNY_Oneonta_Hunt_Union-56a187403df78cf7726bc2ce-1.jpg" alt="<?php esc_attr_e( 'Hunt Union reflected in a pond, with autumn trees', 'simple-portfolio' ); ?>" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"align":"center"} -->
@@ -39,7 +39,7 @@
 
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:image {"aspectRatio":"9/16","scale":"cover"} -->
-<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/09334-092910-Milne-Plaza-4.webp" alt="" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/09334-092910-Milne-Plaza-4.webp" alt="<?php esc_attr_e( 'Milne Plaza with its lawn, paths and lampposts', 'simple-portfolio' ); ?>" class="" style="aspect-ratio:9/16;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"align":"center"} -->
