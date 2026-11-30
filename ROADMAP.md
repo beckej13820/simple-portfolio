@@ -28,7 +28,9 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 - Large Banner Image and text: white text on the photo again (the pattern was marked as a light cover). Covers with a black scrim of 60% or more now keep white text even if the editor guesses "light" after a photo swap.
 
-Pattern fixes still to do, one at a time: the LinkedIn avatar overlap (`.overlap-image` CSS), Portrait with intro paragraph layout, brand-colored social icons on red, editor link color and canvas background.
+- LinkedIn clone: the round portrait rises halfway into the banner (Red Dragon's rule set `top` without a position, so it never moved), and the card's content fills the card. Groups with the default (flow) layout now let content fill the group instead of Go's centered text column.
+
+Pattern fixes still to do, one at a time: Portrait with intro paragraph layout, brand-colored social icons on red, editor link color and canvas background.
 
 ## Open issues
 

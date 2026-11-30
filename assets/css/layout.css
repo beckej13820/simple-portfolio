@@ -116,3 +116,23 @@ html body .wp-block-group .wp-block-group__inner-container > .alignfull:last-chi
 	margin-left: 0;
 	margin-right: 0;
 }
+
+/**
+ * Groups set to the default ("flow") layout let their content fill the group,
+ * as in a block theme. Go would otherwise narrow and center every child of a
+ * group to its text width (e.g. the LinkedIn clone's profile card).
+ */
+html body .is-layout-flow:not(.is-root-container) > :not(.alignleft):not(.alignright) {
+	max-width: none !important; /* Go's rule uses up to 12 :not()s. */
+}
+
+/**
+ * LinkedIn clone: the round portrait rises halfway into the banner above it.
+ * (Red Dragon's version set only `top`, which has no effect without a position.)
+ */
+.overlap-image {
+	position: relative;
+	z-index: 1;
+	top: -75px;
+	margin-bottom: -75px !important; /* close the space it leaves below */
+}
