@@ -40,44 +40,39 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 All pattern fixes from the inspection are done. Still noticed: Go's heading sizes grow with the viewport, so headings look smaller in the narrower editor canvas than on the front end.
 
+## Go's own schemes
+
+- Apricot, Bronze, Coral and Organic failed AA in plain Go. Their main color (and Coral's and Organic's header and footer) is now a deeper version of the same hue that passes, so the guard no longer turns their links near-black. Saved Customizer colors from the old values are updated too. The contrast audit now also checks Go's own header text.
+
 ## Open issues
 
-### 1. Confirm Oneonta color values with Marketing & Communications
-The style guide's RGB values don't match its hex values for most colors. Tertiary Dark Gray is the biggest gap: hex `#515151` vs RGB 128, 130, 133 (≈ `#808285`). We use the hex values. Also confirm the two accessibility adjustments: gold deepened to `#866300` for link text (Traditional / Oneonta Gold) and Light Gray lightened to `#D6D6D4` (Welcoming).
-
-### 2. Alt text reminder (decided: not building)
-WordPress never warns about missing alt text, so a student who replaces a pattern photo and skips the Media Library's "Alternative Text" field publishes an image without it. A reminder was considered and declined: the theme should not change WordPress's default behavior. Cover alt text in student guidance instead.
-
-### 3. Decide what to do with Go's schemes that fail on their own
-Apricot, Bronze, Coral and Organic fail AA for links and button text in plain Go. The guard fixes them now, so links become darker than the swatch suggests. Options: keep as-is, hide those schemes, or replace them with adjusted versions.
-
-### 4. Tell students when the guard overrides their color
+### 1. Tell students when the guard overrides their color
 If a student picks a header text color, footer color or custom primary that fails contrast, the guard quietly uses a readable color instead. Consider a Customizer notice explaining what changed.
 
-### 5. Instant Customizer preview for colors
+### 2. Instant Customizer preview for colors
 Section colors are computed in PHP, so color changes in the Customizer reload the preview instead of updating live. Port the contrast logic to JS for instant preview.
 
-### 6. Pattern images live in the theme folder
+### 3. Pattern images live in the theme folder
 Patterns load images from `simple-portfolio/assets/images/`. If a student switches themes or deletes this one, any image they never replaced breaks. Options: import the images into the Media Library on activation, or use clearly temporary placeholder images.
 
-### 7. Keep text on photos readable after students edit covers
+### 4. Keep text on photos readable after students edit covers
 Pattern covers use a 60% black scrim, which guarantees AA for white text. A student can lower the overlay in the editor. Consider enforcing a minimum when a cover contains text, or adding a block notice.
 
-### 8. Go surfaces that use the tertiary color
+### 5. Go surfaces that use the tertiary color
 In some combinations (Playful + Oneonta Red & Gold or Charcoal, Welcoming + Oneonta Blue & Gold), Go's own text on a tertiary background is below 4.5:1. Find where Go uses tertiary as a background (outside our sections) and add it to the guard.
 
-### 9. Social icon contrast outside sections
+### 6. Social icon contrast outside sections
 Social Icons "logos only" use brand colors outside sections. Check them against 3:1 (non-text contrast) on each background, or default them to the text color.
 
-### 10. Red Dragon pieces not ported
+### 7. Red Dragon pieces not ported
 - Header and footer patterns (19): Go handles these with Customizer header/footer variations.
 - Template patterns (archive/home/single/search): Full Site Editing only.
 - Post-format block binding, "Cursive" text style and bundled fonts: Go has its own font controls.
 
 Review whether any of these are still needed.
 
-### 11. Dark color scheme
+### 8. Dark color scheme
 Add an Oneonta dark scheme (black background). The guard already handles text, but test Go's header, menus, forms and comments on a dark background.
 
-### 12. Release packaging
+### 9. Release packaging
 Add `screenshot.png`, a `readme.txt`, and a zip/release process (a GitHub Action or `git archive`) for installing on student sites. Students also need Go installed.

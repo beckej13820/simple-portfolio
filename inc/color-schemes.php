@@ -125,6 +125,92 @@ function oneonta_schemes() {
 }
 
 /**
+ * Go's own schemes whose main color fails WCAG AA, deepened until it passes.
+ *
+ * In plain Go these fail for links on white and for white button text (and,
+ * in Coral and Organic, the near-white header text). Each color keeps its hue
+ * and is darkened just enough to reach 4.5:1 against white, with a small
+ * margin because Go renders colors as whole-number HSL values. Coral is also
+ * slightly desaturated so it stays coral instead of turning bright red.
+ *
+ * Keyed by design style, then Go's scheme key. Values are the original hex
+ * (so saved Customizer colors can be updated too) and the new one.
+ *
+ * @return array
+ */
+function adjusted_go_colors() {
+	return array(
+		'traditional' => array(
+			'one'  => array( // Apricot.
+				'primary' => array( '#c76919', '#b35e16' ), // 3.84 → 4.64.
+			),
+			'four' => array( // Bronze.
+				'primary' => array( '#a88548', '#8c6f3c' ), // 3.43 → 4.71.
+			),
+		),
+		'playful'     => array(
+			'two'   => array( // Coral.
+				'primary'           => array( '#e06b6d', '#c24749' ), // 3.23 → 4.89; Go's #fafafa header text 4.69.
+				'header_background' => array( '#eb616a', '#c24749' ),
+				'footer_background' => array( '#eb616a', '#c24749' ),
+			),
+			'three' => array( // Organic.
+				'primary'           => array( '#3c896d', '#367c63' ), // 4.21 → 4.98; Go's #fafafa header text 4.77.
+				'header_background' => array( '#3c896d', '#367c63' ),
+				'footer_background' => array( '#3c896d', '#367c63' ),
+			),
+		),
+	);
+}
+
+/**
+ * Replace the failing colors in Go's schemes with the adjusted ones.
+ *
+ * @param array $styles Design styles.
+ * @return array
+ */
+function adjust_go_schemes( $styles ) {
+	foreach ( adjusted_go_colors() as $style => $schemes ) {
+		foreach ( $schemes as $key => $roles ) {
+			if ( ! isset( $styles[ $style ]['color_schemes'][ $key ] ) ) {
+				continue;
+			}
+			foreach ( $roles as $role => $pair ) {
+				$styles[ $style ]['color_schemes'][ $key ][ $role ] = $pair[1];
+			}
+		}
+	}
+	return $styles;
+}
+add_filter( 'go_design_styles', __NAMESPACE__ . '\\adjust_go_schemes' );
+
+/**
+ * Sites that saved one of these schemes in the Customizer may have stored
+ * the original color as their own; use the adjusted color instead.
+ */
+foreach ( array( 'primary_color', 'header_background_color', 'footer_background_color' ) as $mod ) {
+	add_filter(
+		"theme_mod_{$mod}",
+		static function ( $value ) {
+			if ( ! is_string( $value ) || '' === $value ) {
+				return $value;
+			}
+			$hex = '#' . strtolower( ltrim( $value, '#' ) );
+			foreach ( adjusted_go_colors() as $schemes ) {
+				foreach ( $schemes as $roles ) {
+					foreach ( $roles as $pair ) {
+						if ( $pair[0] === $hex ) {
+							return $pair[1];
+						}
+					}
+				}
+			}
+			return $value;
+		}
+	);
+}
+
+/**
  * Put each design style's Oneonta schemes first.
  *
  * Both the Customizer and Go's front end read schemes from go_design_styles.

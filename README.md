@@ -35,7 +35,7 @@ Text, headings, links and buttons inside a section get colors computed for *that
 
 ### Contrast guard
 
-Go's palette roles differ by design style (in Playful, "secondary" is a light yellow; Welcoming uses the primary color for body text), and students can choose any custom color. So the theme never assumes a color is light or dark. For each background it keeps the intended color when it reaches 4.5:1, and otherwise picks the closest readable alternative. This also fixes several of Go's own built-in schemes that fail AA (Apricot, Bronze, Coral, Organic).
+Go's palette roles differ by design style (in Playful, "secondary" is a light yellow; Welcoming uses the primary color for body text), and students can choose any custom color. So the theme never assumes a color is light or dark. For each background it keeps the intended color when it reaches 4.5:1, and otherwise picks the closest readable alternative.
 
 The guard covers body text, headings, links, buttons (and their hover state), the header, the footer, social icons, and all five sections.
 
@@ -56,6 +56,19 @@ Each Go design style gets one or two Oneonta schemes, listed first. Each one cop
 | Playful | Oneonta Red & Green | Coral | Official Red `#CC0025` | Tertiary Green `#7A9A01` | Green tint `#F8FBEF` | White | Official Red |
 
 Every Oneonta scheme passes WCAG AA in all of Go's own color roles before the contrast guard runs: the guard never has to change them. Two values are adjusted from the official palette for that reason: gold is deepened to `#866300` when it is used as link text, and Light Gray is lightened to `#D6D6D4` where Welcoming puts red body text on it.
+
+### Go's own schemes
+
+Four of Go's built-in schemes fail AA in plain Go: their main color is too light for links on white and for white button text. The theme replaces that color with a deeper version of the same hue (`adjusted_go_colors()` in `inc/color-schemes.php`), so every scheme a student can pick passes before the guard runs. Sites that had saved one of the original colors in the Customizer get the adjusted one too.
+
+| Design style | Scheme | Original | Adjusted | Also used for |
+|---|---|---|---|---|
+| Traditional | Apricot | `#C76919` (3.84:1) | `#B35E16` (4.64:1) | — |
+| Traditional | Bronze | `#A88548` (3.43:1) | `#8C6F3C` (4.71:1) | — |
+| Playful | Coral | `#E06B6D` (3.23:1) | `#C24749` (4.89:1) | Header and footer (was `#EB616A`) |
+| Playful | Organic | `#3C896D` (4.21:1) | `#367C63` (4.98:1) | Header and footer |
+
+Coral is also slightly desaturated so it stays coral instead of turning bright red.
 
 Block color pickers are limited to the palette (`disable-custom-colors`) so students can't apply unchecked colors to individual blocks.
 

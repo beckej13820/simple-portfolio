@@ -57,6 +57,9 @@ foreach ( $styles as $style_slug => $style ) {
 			'button text'      => array( '#ffffff', $raw['primary'] ),
 			'text on tertiary' => array( $raw['text'], $raw['tertiary'] ),
 		);
+		if ( ! empty( $scheme['header_background'] ) && ! empty( $scheme['header_text'] ) ) {
+			$go_pairs['header text'] = array( $scheme['header_text'], $scheme['header_background'] );
+		}
 		foreach ( $go_pairs as $label => $pair ) {
 			if ( ratio( $pair[0], $pair[1] ) < AA_TEXT ) {
 				$go_fail_rows[] = array( $id, $label, $pair[0] . ' on ' . $pair[1], $fmt( $pair[0], $pair[1] ) );

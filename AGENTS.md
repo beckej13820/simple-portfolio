@@ -29,7 +29,7 @@ git repository: https://github.com/beckej13820/simple-portfolio
 4. **Don't change WordPress's default behavior.** No editor notices,
    pre-publish checks or changed core workflows. Styling and patterns only;
    cover gaps with student guidance instead. (An alt text reminder was declined
-   for this reason; see ROADMAP issue 2.)
+   for this reason.)
 5. **Keep the original designs.** Fix spacing, alignment and contrast, but ask
    before changing how a Red Dragon pattern looks.
 6. **Build on Go, don't fight it.** Override Go through its CSS variables and
