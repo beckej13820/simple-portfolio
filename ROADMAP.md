@@ -5,17 +5,24 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 ## Done in 0.1.0
 
 - Go child theme scaffold, no theme.json (decision and test results in README)
-- Four SUNY Oneonta color schemes in every Go design style; Oneonta Red default
+- SUNY Oneonta color schemes in every Go design style; Oneonta Red default
 - Five section styles (`is-style-section-1` … `-5`) driven by Customizer colors
 - Contrast guard for page text, headings, links, buttons, header, footer, social icons and sections
 - 35 patterns ported from Red Dragon Portfolio with no hardcoded colors; all validate in the editor
 - Block styles: Display, Subtitle, Annotation, Checkmark list, Pill-shaped terms
 - Contrast tools: `bin/contrast-audit.php` (all schemes) and `bin/contrast-check.js` (rendered page)
 
+## Done in 0.2.0
+
+- Replaced the four generic Oneonta schemes with one or two per design style, each modeled on how a Go scheme in that style uses color (Brick, Bronze, Blush, Champagne, Forest, Frolic, Coral)
+- Dropped Oneonta Blue and Charcoal schemes: those colors are accents in the brand, not a basis
+- Choosing a design style now selects its Oneonta scheme instead of Go's first scheme
+- All Oneonta schemes pass AA natively; the contrast guard does not need to adjust them
+
 ## Open issues
 
 ### 1. Confirm Oneonta color values with Marketing & Communications
-The style guide's RGB values don't match its hex values for most colors. Tertiary Dark Gray is the biggest gap: hex `#515151` vs RGB 128, 130, 133 (≈ `#808285`). We use the hex values. Confirm, and decide whether Green `#7A9A01` and Orange `#E37C00` should appear in a scheme. Both need dark text, so they would fit the tertiary role.
+The style guide's RGB values don't match its hex values for most colors. Tertiary Dark Gray is the biggest gap: hex `#515151` vs RGB 128, 130, 133 (≈ `#808285`). We use the hex values. Also confirm the two accessibility adjustments: gold deepened to `#866300` for link text (Traditional / Oneonta Gold) and Light Gray lightened to `#D6D6D4` (Welcoming).
 
 ### 2. Images in patterns need alt text
 25 images across 11 patterns have `alt=""`. Decide per image: decorative (keep empty) or meaningful (add a placeholder like "Photo of …" that prompts students to edit it).

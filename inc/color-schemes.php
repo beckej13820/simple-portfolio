@@ -28,50 +28,104 @@ const ONEONTA = array(
 );
 
 /**
- * The Oneonta color schemes added to every Go design style.
+ * Oneonta color schemes for each Go design style.
+ *
+ * Each scheme copies how one of Go's own schemes for that style uses color,
+ * swapping in SUNY Oneonta colors:
+ *
+ * - Traditional: deep accent for links/buttons, near-black headings, warm tint.
+ *   Brick → Oneonta Brick; Bronze → Oneonta Gold (gold deepened for text).
+ * - Modern: one hue at three strengths (Blush) → Oneonta Red.
+ * - Trendy: black primary, one jewel tone, muted tint, black footer
+ *   (Champagne) → Oneonta Red.
+ * - Welcoming: a dark color for all text, darker hover, gray page, white
+ *   header (Forest) → Oneonta Red.
+ * - Playful: bright primary header/footer with a contrasting secondary.
+ *   Frolic (blue + yellow) → Oneonta Red & Gold; Coral (coral + green) →
+ *   Oneonta Red & Green.
+ *
+ * Every scheme passes WCAG AA in all of Go's own color roles before the
+ * contrast guard is applied (see bin/contrast-audit.php).
  *
  * Keys must not contain hyphens: Go's Customizer splits "style-scheme" on "-".
+ * Every style's first scheme is "oneonta_red" so it can be the default.
  *
- * Roles follow Go: primary = links and buttons, secondary = headings (in most
- * design styles), tertiary = light accent surfaces, background = page.
- *
- * @return array
+ * @return array Schemes keyed by design style slug.
  */
 function oneonta_schemes() {
 	return array(
-		'oneonta_red'      => array(
-			'label'      => __( 'Oneonta Red', 'simple-portfolio' ),
-			'primary'    => ONEONTA['official_red'],
-			'secondary'  => ONEONTA['black'],
-			'tertiary'   => '#f1f1f0',
-			'background' => ONEONTA['white'],
+		'traditional' => array(
+			'oneonta_red'  => array(
+				'label'      => __( 'Oneonta Brick', 'simple-portfolio' ),
+				'primary'    => ONEONTA['secondary_red'],
+				'secondary'  => '#231f20', // Warm black.
+				'tertiary'   => '#faf1f2', // Secondary Red tint.
+				'background' => ONEONTA['white'],
+			),
+			'oneonta_gold' => array(
+				'label'      => __( 'Oneonta Gold', 'simple-portfolio' ),
+				'primary'    => '#866300', // Pivot Yellow deepened to 5.5:1 for links and buttons.
+				'secondary'  => '#5c0f1b', // Secondary Red, deepened for headings.
+				'tertiary'   => '#fff7e0', // Pivot Yellow tint.
+				'background' => ONEONTA['white'],
+			),
 		),
-		'oneonta_heritage' => array(
-			'label'      => __( 'Oneonta Red & Gold', 'simple-portfolio' ),
-			'primary'    => ONEONTA['secondary_red'],
-			'secondary'  => ONEONTA['black'],
-			'tertiary'   => ONEONTA['pivot_yellow'],
-			'background' => ONEONTA['white'],
+		'modern'      => array(
+			'oneonta_red' => array(
+				'label'      => __( 'Oneonta Red', 'simple-portfolio' ),
+				'primary'    => ONEONTA['official_red'],
+				'secondary'  => '#e8475c', // Lighter Official Red.
+				'tertiary'   => '#fde8eb', // Official Red tint.
+				'background' => ONEONTA['white'],
+			),
 		),
-		'oneonta_blue'     => array(
-			'label'      => __( 'Oneonta Blue & Gold', 'simple-portfolio' ),
-			'primary'    => ONEONTA['blue'],
-			'secondary'  => ONEONTA['black'],
-			'tertiary'   => '#fff4d5', // Pivot Yellow tint.
-			'background' => ONEONTA['white'],
+		'trendy'      => array(
+			'oneonta_red' => array(
+				'label'             => __( 'Oneonta Red', 'simple-portfolio' ),
+				'primary'           => ONEONTA['black'],
+				'secondary'         => ONEONTA['secondary_red'],
+				'tertiary'          => '#e8dfe0', // Muted red-gray.
+				'background'        => ONEONTA['white'],
+				'footer_background' => ONEONTA['black'],
+			),
 		),
-		'oneonta_gray'     => array(
-			'label'      => __( 'Oneonta Charcoal', 'simple-portfolio' ),
-			'primary'    => ONEONTA['dark_gray'],
-			'secondary'  => ONEONTA['black'],
-			'tertiary'   => ONEONTA['light_gray'],
-			'background' => ONEONTA['white'],
+		'welcoming'   => array(
+			'oneonta_red' => array(
+				'label'             => __( 'Oneonta Red', 'simple-portfolio' ),
+				'primary'           => ONEONTA['secondary_red'],
+				'secondary'         => '#6b0f1c', // Darker Secondary Red.
+				'tertiary'          => '#d6d6d4', // Light Gray, lightened so red text passes on it.
+				'background'        => '#eeeeee',
+				'header_background' => ONEONTA['white'],
+			),
+		),
+		'playful'     => array(
+			'oneonta_red'   => array(
+				'label'             => __( 'Oneonta Red & Gold', 'simple-portfolio' ),
+				'primary'           => ONEONTA['official_red'],
+				'secondary'         => ONEONTA['pivot_yellow'],
+				'tertiary'          => '#fff7f8', // Official Red tint.
+				'background'        => ONEONTA['white'],
+				'header_background' => ONEONTA['official_red'],
+				'header_text'       => '#fafafa',
+				'footer_background' => ONEONTA['official_red'],
+			),
+			'oneonta_green' => array(
+				'label'             => __( 'Oneonta Red & Green', 'simple-portfolio' ),
+				'primary'           => ONEONTA['official_red'],
+				'secondary'         => ONEONTA['green'],
+				'tertiary'          => '#f8fbef', // Tertiary Green tint.
+				'background'        => ONEONTA['white'],
+				'header_background' => ONEONTA['official_red'],
+				'header_text'       => '#fafafa',
+				'footer_background' => ONEONTA['official_red'],
+			),
 		),
 	);
 }
 
 /**
- * Put the Oneonta schemes first in every Go design style.
+ * Put each design style's Oneonta schemes first.
  *
  * Both the Customizer and Go's front end read schemes from go_design_styles.
  *
@@ -79,8 +133,9 @@ function oneonta_schemes() {
  * @return array
  */
 function add_oneonta_schemes_to_design_styles( $styles ) {
+	$oneonta = oneonta_schemes();
 	foreach ( $styles as $slug => $style ) {
-		$styles[ $slug ]['color_schemes'] = array_merge( oneonta_schemes(), (array) ( $style['color_schemes'] ?? array() ) );
+		$styles[ $slug ]['color_schemes'] = array_merge( $oneonta[ $slug ] ?? array(), (array) ( $style['color_schemes'] ?? array() ) );
 	}
 	return $styles;
 }
@@ -91,6 +146,25 @@ add_filter(
 	static function () {
 		return 'oneonta_red';
 	}
+);
+
+/**
+ * Make the Oneonta scheme the default when a student changes design style
+ * (Go otherwise jumps to its own first scheme).
+ */
+add_action(
+	'customize_controls_enqueue_scripts',
+	static function () {
+		wp_enqueue_script(
+			'simple-portfolio-customize-controls',
+			get_theme_file_uri( 'assets/js/customize-controls.js' ),
+			// Go loads its design-style handler in the controls pane as "go-customize-preview".
+			array( 'customize-controls', 'jquery', 'go-customize-preview' ),
+			SIMPLE_PORTFOLIO_VERSION,
+			true
+		);
+	},
+	20
 );
 
 /**
@@ -151,7 +225,7 @@ function active_colors( $override = null ) {
 		$colors[ $role ] = \Simple_Portfolio\Contrast\normalize( $colors[ $role ] ?? '' ) ?? '';
 	}
 
-	$fallback = oneonta_schemes()['oneonta_red'];
+	$fallback = oneonta_schemes()['traditional']['oneonta_red'];
 	foreach ( array( 'primary', 'secondary', 'tertiary', 'background' ) as $role ) {
 		$colors[ $role ] = \Simple_Portfolio\Contrast\normalize( $colors[ $role ] ?? '' ) ?? $fallback[ $role ];
 	}

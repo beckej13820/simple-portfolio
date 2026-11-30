@@ -43,14 +43,19 @@ The guard covers body text, headings, links, buttons (and their hover state), th
 
 ### Oneonta color schemes
 
-Added to every Go design style, listed first. The default is Oneonta Red. Hex values are the digital colors from the [University Style Guide](https://suny.oneonta.edu/about/university-offices/marketing-and-communications/university-style-guide).
+Each Go design style gets one or two Oneonta schemes, listed first. Each one copies how a specific Go scheme for that style uses color, with SUNY Oneonta colors swapped in. Choosing a design style selects its first Oneonta scheme (Go would otherwise jump to its own first scheme). Base colors come from the [University Style Guide](https://suny.oneonta.edu/about/university-offices/marketing-and-communications/university-style-guide). Red and Pivot Yellow are the basis; the palette's accent colors (green) appear only where Go's original uses a contrasting accent.
 
-| Scheme | Primary | Secondary | Tertiary | Background |
-|---|---|---|---|---|
-| Oneonta Red | Official Red `#CC0025` | Black | `#F1F1F0` | White |
-| Oneonta Red & Gold | Secondary Red `#A6192E` | Black | Pivot Yellow `#FFC72C` | White |
-| Oneonta Blue & Gold | Tertiary Blue `#287DA1` | Black | Yellow tint `#FFF4D5` | White |
-| Oneonta Charcoal | Dark Gray `#515151` | Black | Light Gray `#CBCBC9` | White |
+| Design style | Scheme | Modeled on | Primary | Secondary | Tertiary | Background | Header / footer |
+|---|---|---|---|---|---|---|---|
+| Traditional | Oneonta Brick | Brick | Secondary Red `#A6192E` | Warm black `#231F20` | Red tint `#FAF1F2` | White | — |
+| Traditional | Oneonta Gold | Bronze | Deep gold `#866300` | Deep red `#5C0F1B` | Gold tint `#FFF7E0` | White | — |
+| Modern | Oneonta Red | Blush | Official Red `#CC0025` | Light red `#E8475C` | Red tint `#FDE8EB` | White | — |
+| Trendy | Oneonta Red | Champagne | Black | Secondary Red `#A6192E` | Red-gray `#E8DFE0` | White | Black footer |
+| Welcoming | Oneonta Red | Forest | Secondary Red `#A6192E` | Darker red `#6B0F1C` | Light gray `#D6D6D4` | `#EEEEEE` | White header |
+| Playful | Oneonta Red & Gold | Frolic | Official Red `#CC0025` | Pivot Yellow `#FFC72C` | Red tint `#FFF7F8` | White | Official Red |
+| Playful | Oneonta Red & Green | Coral | Official Red `#CC0025` | Tertiary Green `#7A9A01` | Green tint `#F8FBEF` | White | Official Red |
+
+Every Oneonta scheme passes WCAG AA in all of Go's own color roles before the contrast guard runs: the guard never has to change them. Two values are adjusted from the official palette for that reason: gold is deepened to `#866300` when it is used as link text, and Light Gray is lightened to `#D6D6D4` where Welcoming puts red body text on it.
 
 Block color pickers are limited to the palette (`disable-custom-colors`) so students can't apply unchecked colors to individual blocks.
 
@@ -69,7 +74,7 @@ This site runs in [WordPress Studio](https://wordpress.studio/). `WP_DEVELOPMENT
 ```bash
 # Contrast audit: every design style × scheme, exits with an error on any failure
 studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php
-studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php -- --verbose
+studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php verbose
 ```
 
 `bin/contrast-check.js` checks a *rendered* page: paste it into the browser console (front end or editor) to list any text below AA on its real background.

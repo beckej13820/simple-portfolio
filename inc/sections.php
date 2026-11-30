@@ -96,7 +96,7 @@ function palette( $override = null ) {
 	$text      = readable_text( $c['background'], array( $c['text'], $c['secondary'] ) );
 	$heading   = readable_text( $c['background'], array( $c['heading'], $text ) );
 	$link      = readable_text( $c['background'], array( $c['primary'], $heading ) );
-	$btn_text  = readable_text( $c['primary'], array( $c['background'], '#ffffff' ) );
+	$btn_text  = readable_text( $c['primary'], array( '#ffffff', $c['background'] ) );
 	$btn_hover = hover_background( $btn_text, $c['primary'], array( $c['secondary'] ) );
 
 	// Header and footer: Go lets each have its own background and text color.
@@ -126,15 +126,15 @@ function palette( $override = null ) {
 	$sections = array();
 	foreach ( definitions() as $n => $def ) {
 		$bg = call_user_func( $def['bg'], $c );
-		// Tints keep the page's text color; solid sections prefer the page background (usually white).
+		// Tints keep the page's text color; solid sections prefer white, as Go does.
 		$prefer = in_array( $n, array( 4, 5 ), true )
-			? array( $c['background'], '#ffffff', $c['text'], $c['heading'] )
+			? array( '#ffffff', $c['background'], $c['text'], $c['heading'] )
 			: array( $c['text'], $c['heading'], $c['background'], $c['secondary'] );
 		$fg     = readable_text( $bg, $prefer );
 
 		// Buttons: the brand's primary button, unless the section *is* primary.
 		$button_bg   = ( strtolower( $bg ) === strtolower( $c['primary'] ) ) ? $fg : $c['primary'];
-		$button_text = readable_text( $button_bg, array( $c['background'], '#ffffff', $bg ) );
+		$button_text = readable_text( $button_bg, array( '#ffffff', $c['background'], $bg ) );
 
 		$sections[ $n ] = array(
 			'bg'           => $bg,

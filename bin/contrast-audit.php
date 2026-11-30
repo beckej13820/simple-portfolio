@@ -4,7 +4,7 @@
  *
  * Usage (from the site root):
  *   studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php
- *   studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php -- --verbose
+ *   studio wp eval-file wp-content/themes/simple-portfolio/bin/contrast-audit.php verbose
  *
  * For each combination it reports:
  *   - "Go alone": pairs that fail WCAG AA in plain Go (no guard).
@@ -22,7 +22,7 @@ if ( ! function_exists( 'Simple_Portfolio\\Sections\\palette' ) ) {
 	WP_CLI::error( 'Activate the Simple Portfolio theme first.' );
 }
 
-$verbose      = in_array( '--verbose', $args ?? array(), true );
+$verbose      = in_array( 'verbose', $args ?? array(), true );
 $styles       = \Go\Core\get_available_design_styles();
 $theme_fails  = 0;
 $go_fail_rows = array();
@@ -42,6 +42,7 @@ foreach ( $styles as $style_slug => $style ) {
 			// Go's Customizer copies these from the scheme when one is chosen.
 			'header_background' => $scheme['header_background'] ?? '',
 			'footer_background' => $scheme['footer_background'] ?? '',
+			'header_text'       => $scheme['header_text'] ?? '',
 		);
 		$p   = palette( $override );
 		$g   = $p['global'];
