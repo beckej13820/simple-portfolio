@@ -2,7 +2,7 @@
 
 A child theme of [Go](https://wordpress.org/themes/go/) for SUNY Oneonta student portfolios.
 
-It brings the patterns from **Red Dragon Portfolio** (our earlier Full Site Editing theme) to Go's simpler Customizer, adds SUNY Oneonta color schemes, and keeps every color combination at WCAG AA contrast.
+It brings the patterns from **Red Dragon Portfolio** (our earlier Full Site Editing theme) to Go's simpler Customizer, adds SUNY Oneonta color schemes, and every built-in color scheme meets WCAG AA contrast.
 
 ## How colors work
 
