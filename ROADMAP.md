@@ -61,6 +61,10 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 
 - Section styles are labeled "Style 1" … "Style 5" in the editor, matching Twenty Twenty-Five (same classes, `is-style-section-1` … `-5`).
 
+## Modern / Oneonta Red colors
+
+- Primary Secondary Red `#A6192E`, secondary Official Red `#CC0025`, tertiary Oneonta Light Gray `#CBCBC9` (was Official Red, a lighter red and the blue tint). Style 2 is still a light pink tint of the secondary red.
+
 ## Open issues
 
 ### 1. Instant Customizer preview for colors

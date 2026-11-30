@@ -36,7 +36,8 @@ const ONEONTA = array(
  *
  * - Traditional: deep accent for links/buttons, near-black headings, warm tint.
  *   Brick → Oneonta Brick; Bronze → Oneonta Gold (gold deepened for text).
- * - Modern: one hue at three strengths (Blush) → Oneonta Red.
+ * - Modern: two reds and a gray, modeled on Blush (one hue at three
+ *   strengths) → Oneonta Red.
  * - Trendy: black primary, one jewel tone, muted tint, black footer
  *   (Champagne) → Oneonta Red.
  * - Welcoming: a dark color for all text, darker hover, gray page, white
@@ -78,9 +79,9 @@ function oneonta_schemes() {
 		'modern'      => array(
 			'oneonta_red' => array(
 				'label'      => __( 'Oneonta Red', 'simple-portfolio' ),
-				'primary'    => ONEONTA['official_red'],
-				'secondary'  => '#e8475c', // Lighter Official Red.
-				'tertiary'   => ONEONTA['blue_tint'],
+				'primary'    => ONEONTA['secondary_red'],
+				'secondary'  => ONEONTA['official_red'],
+				'tertiary'   => ONEONTA['light_gray'],
 				'background' => ONEONTA['white'],
 			),
 		),
