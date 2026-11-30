@@ -30,7 +30,9 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 
 - LinkedIn clone: the round portrait rises halfway into the banner (Red Dragon's rule set `top` without a position, so it never moved), and the card's content fills the card. Groups with the default (flow) layout now let content fill the group instead of Go's centered text column.
 
-Pattern fixes still to do, one at a time: Portrait with intro paragraph layout, brand-colored social icons on red, editor link color and canvas background.
+- Editor spacing: blocks inside groups and columns are spaced by the 1.2rem block gap in the editor, as on the front end (Go's editor styles had removed it, so paragraphs touched). Portrait with intro paragraph keeps Red Dragon's design: the intro text is bottom-aligned with the name under the portrait.
+
+Pattern fixes still to do, one at a time: brand-colored social icons on red, editor link color and canvas background.
 
 ## Open issues
 

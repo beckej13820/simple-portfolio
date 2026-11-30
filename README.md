@@ -93,6 +93,7 @@ inc/patterns.php       pattern categories; hides core patterns
 inc/layout.php         block layout settings (widths, padding, block gap)
 assets/css/colors.css  maps computed colors onto Go's CSS variables
 assets/css/layout.css  constrained layout, section stacking, editor parity
+assets/css/editor-gap.css  block gap inside groups in the editor (loads after Go's editor styles)
 patterns/              35 patterns ported from Red Dragon Portfolio
 bin/                   contrast audit tools
 ```

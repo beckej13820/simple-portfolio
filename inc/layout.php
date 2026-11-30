@@ -78,3 +78,15 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Editor block gap, added after Go's editor styles (Go adds its own on
+ * admin_init at the default priority). See assets/css/editor-gap.css.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		add_editor_style( 'assets/css/editor-gap.css' );
+	},
+	20
+);
