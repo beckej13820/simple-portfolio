@@ -19,14 +19,16 @@ Issues to work through one at a time. Each heading is written to be pasted into 
 - Choosing a design style now selects its Oneonta scheme instead of Go's first scheme
 - All Oneonta schemes pass AA natively; the contrast guard does not need to adjust them
 
-## In progress (branch fix/pattern-layout)
+## Pattern fixes (after 0.2.0)
 
 - Pattern layout: groups now constrain their content like a block theme (content and wide widths follow Go's design style), full-width sections get side padding matching Go's header, stacked sections touch, and wide blocks inside a section use the 1.2rem block gap instead of Go's page-level margin. The editor matches the front end.
 - LinkedIn clone: profile card now joins the banner (inner blocks no longer need wide/full alignment)
 - Bio, Small portrait, Contact: removed hard-coded side padding so they use the shared padding
 - Post grids (Recent Projects) no longer indented by Go's list margin
 
-Pattern fixes still to do, one at a time: dark text on the Large Banner photo (`isDark:false`), the LinkedIn avatar overlap (`.overlap-image` CSS), Portrait with intro paragraph layout, brand-colored social icons on red, editor link color and canvas background.
+- Large Banner Image and text: white text on the photo again (the pattern was marked as a light cover). Covers with a black scrim of 60% or more now keep white text even if the editor guesses "light" after a photo swap.
+
+Pattern fixes still to do, one at a time: the LinkedIn avatar overlap (`.overlap-image` CSS), Portrait with intro paragraph layout, brand-colored social icons on red, editor link color and canvas background.
 
 ## Open issues
 

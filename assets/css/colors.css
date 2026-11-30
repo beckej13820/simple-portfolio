@@ -45,6 +45,17 @@ body,
 	color: #000;
 }
 
+/* The editor re-guesses light/dark from the photo whenever a student swaps the
+   image, and can mark a cover "light" even though our black scrim (60% or
+   more) keeps it dark. White text always reaches 5.7:1 on that scrim, so
+   use white whatever the guess. */
+.wp-block-cover.is-light:has(> .wp-block-cover__background:is(.has-background-dim-60, .has-background-dim-70, .has-background-dim-80, .has-background-dim-90, .has-background-dim-100):is([style*="#000000"], [style*="#000;"], [style*="rgb(0, 0, 0)"])) .wp-block-cover__inner-container {
+	--go--color--text: #fff;
+	--go-heading--color--text: #fff;
+	--go--hyperlink--color--text: #fff;
+	color: #fff;
+}
+
 /* Section styles ------------------------------------------------------- */
 
 .is-style-section-1 {
