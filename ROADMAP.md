@@ -45,8 +45,8 @@ All pattern fixes from the inspection are done. Still noticed: Go's heading size
 ### 1. Confirm Oneonta color values with Marketing & Communications
 The style guide's RGB values don't match its hex values for most colors. Tertiary Dark Gray is the biggest gap: hex `#515151` vs RGB 128, 130, 133 (≈ `#808285`). We use the hex values. Also confirm the two accessibility adjustments: gold deepened to `#866300` for link text (Traditional / Oneonta Gold) and Light Gray lightened to `#D6D6D4` (Welcoming).
 
-### 2. Remind students to write alt text
-Pattern images now describe their sample photos (see "Alt text" above). When a student replaces a photo, WordPress takes the alt text from that image's Media Library entry, which is empty unless they wrote one, and it never warns about missing alt text. Consider an editor notice, or a pre-publish check, that lists images without alt text.
+### 2. Alt text reminder (decided: not building)
+WordPress never warns about missing alt text, so a student who replaces a pattern photo and skips the Media Library's "Alternative Text" field publishes an image without it. A reminder was considered and declined: the theme should not change WordPress's default behavior. Cover alt text in student guidance instead.
 
 ### 3. Decide what to do with Go's schemes that fail on their own
 Apricot, Bronze, Coral and Organic fail AA for links and button text in plain Go. The guard fixes them now, so links become darker than the swatch suggests. Options: keep as-is, hide those schemes, or replace them with adjusted versions.
