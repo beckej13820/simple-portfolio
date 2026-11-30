@@ -1,0 +1,118 @@
+/**
+ * Constrained layout for blocks, as block themes provide it.
+ *
+ * inc/layout.php gives WordPress a content width, wide width, root padding and
+ * block gap. WordPress does not print the constrained-layout width rules for
+ * classic themes, and Go's own width rules treat headings, paragraphs and other
+ * blocks differently, so children of the same group did not line up.
+ *
+ * "html body" outranks Go's [class*=__inner-container] > *:not(...) rules.
+ */
+
+html body .is-layout-constrained > :not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide):not([data-align="wide"]):not([data-align="full"]) {
+	/* !important: Go widens non-text blocks in full-width groups with a selector of 12 :not()s. */
+	max-width: var(--wp--style--global--content-size) !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+html body .is-layout-constrained > .alignwide:not(.alignleft):not(.alignright):not(.alignfull) {
+	max-width: var(--wp--style--global--wide-size);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+/**
+ * Inside a group, wide and full-width blocks are spaced by the block gap like
+ * everything else. Go gives them a large margin meant for the page level.
+ * Kept at low specificity so a pattern's own block gap (WordPress prints
+ * those rules later) still wins.
+ */
+:where(.is-layout-constrained) > .alignwide,
+:where(.is-layout-constrained) > .alignfull {
+	margin-top: var(--wp--style--block-gap, 1.2rem);
+	margin-bottom: 0;
+}
+
+:where(.is-layout-constrained) > :where(.alignwide, .alignfull):first-child {
+	margin-top: 0;
+}
+
+/* Editor: Go's editor styles load after this file, so these need more weight.
+   (Go's editor ignores a pattern's custom block gap here; no pattern sets one
+   around wide or full-width blocks.) */
+.editor-styles-wrapper .is-layout-constrained > .wp-block:is([data-align="wide"], [data-align="full"]) {
+	margin-top: var(--wp--style--block-gap, 1.2rem);
+	margin-bottom: 0;
+}
+
+.editor-styles-wrapper .is-layout-constrained > .wp-block:is([data-align="wide"], [data-align="full"]):first-child {
+	margin-top: 0;
+}
+
+/**
+ * Stack full-width sections without a gap, as in Red Dragon Portfolio.
+ * Go puts a large vertical margin around every full-width block; keep it
+ * between a section and regular content, but not between two sections.
+ */
+.entry-content > .alignfull + .alignfull,
+.editor-styles-wrapper .is-root-container > .wp-block[data-align="full"] + .wp-block[data-align="full"] {
+	margin-top: 0 !important; /* Go pulls some sections up with negative margins. */
+}
+
+.entry-content > .alignfull:has(+ .alignfull),
+.editor-styles-wrapper .is-root-container > .wp-block[data-align="full"]:has(+ .wp-block[data-align="full"]) {
+	margin-bottom: 0;
+}
+
+/* Go pulls a group's last full-width child down to cancel its own margin, which
+   now makes it overlap the next section. */
+html body .wp-block-group .wp-block-group__inner-container > .alignfull:last-child {
+	margin-bottom: 0;
+}
+
+/**
+ * Root padding belongs on full-width sections. A narrower group placed
+ * directly in the page (e.g. in Simple Resume) sits inside Go's content
+ * column already, so it gets no extra side padding.
+ */
+.entry-content > .has-global-padding:not(.alignfull),
+.editor-styles-wrapper .is-root-container > .has-global-padding:not([data-align="full"]) {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/**
+ * Editor. Go's editor wraps aligned blocks in .wp-block[data-align] and pads
+ * the canvas itself, so the same layout needs editor-specific selectors.
+ */
+.editor-styles-wrapper .is-root-container.has-global-padding {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Full-width sections at the top of the page get the side padding, as on the front end. */
+.editor-styles-wrapper .is-root-container > .wp-block[data-align="full"] > * > .has-global-padding {
+	padding-left: var(--wp--style--root--padding-left);
+	padding-right: var(--wp--style--root--padding-right);
+}
+
+.editor-styles-wrapper .is-layout-constrained > .wp-block[data-align="wide"] {
+	max-width: var(--wp--style--global--wide-size);
+}
+
+.editor-styles-wrapper .is-layout-constrained > .wp-block[data-align="full"] {
+	max-width: none;
+}
+
+/* Inside columns and other nested blocks, Go's editor narrows and centers
+   paragraphs but not headings. Let them fill the column, as on the front end. */
+.editor-styles-wrapper .is-layout-flow:not(.is-root-container) > .wp-block:not([data-align]) {
+	max-width: none !important; /* Go's nested group/cover rule is very specific. */
+}
+
+/* Go indents every list item; post grids (Recent Projects) should line up with the section. */
+.wp-block-post-template.wp-block-post-template > li {
+	margin-left: 0;
+	margin-right: 0;
+}

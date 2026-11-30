@@ -61,7 +61,9 @@ Block color pickers are limited to the palette (`disable-custom-colors`) so stud
 
 ## Why there is no theme.json
 
-We tested adding one (see the [Learn WordPress lesson](https://learn.wordpress.org/lesson/theme-json-in-classic-themes/)). In a Go child theme it replaced Go's font sizes with core's (Large: 24px → 36px), added layout rules, and its section styles lost a specificity contest with Go's button CSS, which left button text invisible. Section styles, palette and presets all work without it, so we keep Go in charge of layout and typography.
+We tested adding one (see the [Learn WordPress lesson](https://learn.wordpress.org/lesson/theme-json-in-classic-themes/)). In a Go child theme it replaced Go's font sizes with core's (Large: 24px → 36px), added layout rules, and its section styles lost a specificity contest with Go's button CSS, which left button text invisible. Section styles, palette and presets all work without it, so we keep Go in charge of typography.
+
+The patterns do need the layout settings a block theme provides (content width, wide width, side padding, block gap). `inc/layout.php` adds only those keys through the `wp_theme_json_data_theme` filter, pointing at Go's own width and padding variables so they follow each design style, and `assets/css/layout.css` supplies the width rules WordPress doesn't print for classic themes and settles conflicts with Go's spacing (front end and editor).
 
 ## Switching themes later
 
@@ -88,7 +90,9 @@ inc/color-schemes.php  Oneonta schemes, palette lock, active color resolution
 inc/sections.php       section styles, contrast guard, CSS variable output
 inc/block-styles.php   Display, Subtitle, Annotation, Checkmark list, Pill terms
 inc/patterns.php       pattern categories; hides core patterns
+inc/layout.php         block layout settings (widths, padding, block gap)
 assets/css/colors.css  maps computed colors onto Go's CSS variables
+assets/css/layout.css  constrained layout, section stacking, editor parity
 patterns/              35 patterns ported from Red Dragon Portfolio
 bin/                   contrast audit tools
 ```

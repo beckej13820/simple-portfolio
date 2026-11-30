@@ -14,3 +14,4 @@ require_once __DIR__ . '/inc/color-schemes.php';
 require_once __DIR__ . '/inc/sections.php';
 require_once __DIR__ . '/inc/block-styles.php';
 require_once __DIR__ . '/inc/patterns.php';
+require_once __DIR__ . '/inc/layout.php';
